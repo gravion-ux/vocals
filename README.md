@@ -7,10 +7,22 @@ A modern premium web studio for voice + song creation — record or clone a voic
 ## Features
 
 - **Voice Lab** — record your voice (MediaRecorder) or upload a sample; script/lyrics editor; pronunciation fixer (`word=say-as` dictionary applied before speaking); local preview with browser voices, pitch and rate controls.
-- **Beat Lab** — procedural instrumental generator (WebAudio): mood (happy/sad/chill/energetic/cinematic), genre (pop/lofi/trap/cinematic), BPM, key and seed. Same seed = same beat.
-- **Mix & Master** — voice/beat gains, stereo pan, reverb, compression and normalization; offline render to a real **WAV** download. MP4/WebM recording uses your browser's MediaRecorder and is labelled with the actual format produced.
-- **Bring Your Own AI** — connect any OpenAI-compatible TTS endpoint with your own API key (stored only in your browser) for studio-grade voice quality.
+- **Human delivery engine** — scripts are normalized before speaking (numbers, abbreviations, symbols expanded; Hindi/Devanagari kept intact), split into breath-sized chunks, and spoken with a prosody plan: per-sentence pitch/rate variation, question/exclamation lifts, and breath pauses at commas, sentence ends and ellipses. Six emotion presets (Narrator, Happy, Sad, Calm, Energetic, Dramatic) reshape delivery; Hindi text auto-selects a Hindi voice.
+- **Beat Lab** — procedural instrumental generator (WebAudio): mood (happy/sad/chill/energetic/cinematic), genre (pop/lofi/trap/cinematic), BPM, key and seed. Same seed = same beat. Minor scale degrees use minor chords, so sad/cinematic beats sound minor.
+- **Mix & Master** — voice/beat gains, stereo pan, reverb, compression, loudness normalization (−16 dBFS RMS with a peak ceiling), soft limiting and fades; offline render to a real **WAV** download. MP4/WebM recording uses your browser's MediaRecorder and is labelled with the actual format produced.
+- **Bring Your Own AI** — connect any OpenAI-compatible TTS endpoint with your own API key (stored only in your browser) for studio-grade voice quality. Long scripts are chunked sentence-by-sentence with timeout + retry and stitched seamlessly — point it at a self-hosted Kokoro server for fast, natural Hindi + English voices.
 - **Pet companion** — Forge the orb pet reacts while you record, generate and export. Rename him anytime.
+
+## How it compares
+
+| | Vocals (local) | Vocals (BYO endpoint) | Typical desktop TTS tools |
+|---|---|---|---|
+| Setup | Open one HTML file | Same + your endpoint URL/key | Install + model downloads |
+| Hindi + English | Auto language detect, Hindi voice pick | Endpoint's voices (e.g. Kokoro) | Varies by model |
+| Emotion / prosody | 6 presets, breath pauses, per-sentence variation | Presets shape chunking; endpoint renders | Model-dependent |
+| Latency | Instant (browser TTS) | Chunked requests with progress | Model load + inference |
+| Mixing/mastering | Built-in beat + loudness master + WAV | Same | Usually separate tools |
+| Privacy | Nothing leaves the browser | Text goes only to your endpoint | Local |
 
 ## Honest quality notes
 

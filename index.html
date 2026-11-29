@@ -40,9 +40,11 @@
       <label>Browser voice <select id="voiceSel"></select></label>
       <label>Pitch <input id="pitch" type="range" min="0.5" max="2" step="0.05" value="1"></label>
       <label>Rate <input id="rate" type="range" min="0.5" max="1.8" step="0.05" value="1"></label>
+      <label>Emotion <select id="emotion"><option value="narrator" selected>Narrator</option><option value="happy">Happy</option><option value="sad">Sad</option><option value="calm">Calm</option><option value="energetic">Energetic</option><option value="dramatic">Dramatic</option></select></label>
     </div>
     <div class="row">
       <button id="previewBtn" class="btn">▶ Preview (local TTS)</button>
+      <button id="stopBtn" class="btn ghost">■ Stop</button>
       <button id="recordBtn" class="btn ghost">● Record voice</button>
       <label class="btn ghost file">Upload voice sample <input id="voiceFile" type="file" accept="audio/*" hidden></label>
       <button id="aiSpeak" class="btn accent">✨ Generate with my AI</button>
@@ -84,7 +86,7 @@
 
   <section class="panel glass" id="settings">
     <h2>⚙️ Bring Your Own AI (optional)</h2>
-    <p class="status">For studio-grade voice quality, connect any OpenAI-compatible TTS endpoint with your own key. Keys stay in your browser's localStorage and are sent only to the endpoint you choose. Local mode needs no key.</p>
+    <p class="status">For studio-grade voice quality, connect any OpenAI-compatible TTS endpoint with your own key — including a self-hosted Kokoro server for fast, natural Hindi + English voices. Keys stay in your browser's localStorage and are sent only to the endpoint you choose. Local mode needs no key.</p>
     <div class="row">
       <label>Base URL <input id="aiBase" placeholder="https://api.openai.com/v1"></label>
       <label>API key <input id="aiKey" type="password" placeholder="sk-…"></label>

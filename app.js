@@ -44,6 +44,14 @@ const PROGRESSIONS = {
   cinematic: [9, 7, 5, 4],
 };
 
+// Chord quality per scale degree (semitone offset from key root):
+// minor degrees get a minor third so sad/cinematic beats actually sound minor.
+const MINOR_DEGREES = new Set([2, 4, 9]);
+export function chordNotes(root, degree) {
+  const third = MINOR_DEGREES.has(((degree % 12) + 12) % 12) ? 15 : 16;
+  return [root + degree + 12, root + degree + third, root + degree + 19];
+}
+
 export function generateBeatPattern({ seed = 1, mood = "chill", genre = "lofi", bpm = 90, key = "C", bars = 4 } = {}) {
   const rand = seededRandom(seed);
   const root = 48 + (KEY_OFFSETS[key] ?? 0);
@@ -55,7 +63,7 @@ export function generateBeatPattern({ seed = 1, mood = "chill", genre = "lofi", 
   for (let bar = 0; bar < bars; bar++) {
     const base = bar * stepsPerBar;
     const chordRoot = root + prog[bar % prog.length];
-    chords.push({ step: base, notes: [chordRoot + 12, chordRoot + 16, chordRoot + 19] });
+    chords.push({ step: base, notes: chordNotes(root, prog[bar % prog.length]) });
     for (let s = 0; s < stepsPerBar; s++) {
       const step = base + s;
       if (genre === "trap") {
@@ -132,6 +140,195 @@ export function exportFilename(base = "vocals", aiGenerated = false, ext = "wav"
   return aiGenerated ? `${clean}-ai-generated.${ext}` : `${clean}.${ext}`;
 }
 
+// ---------------- Speech quality: normalization, prosody, emotion ----------------
+
+const ABBREVIATIONS = {
+  "dr.": "Doctor", "mr.": "Mister", "mrs.": "Missus", "ms.": "Miss",
+  "st.": "Street", "vs.": "versus", "etc.": "et cetera", "e.g.": "for example",
+  "i.e.": "that is", "approx.": "approximately", "dept.": "department",
+};
+
+const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+
+export function numberToWords(n) {
+  n = Math.trunc(Math.abs(Number(n) || 0));
+  if (n < 20) return ONES[n];
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : "");
+  if (n < 1000) return ONES[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + numberToWords(n % 100) : "");
+  if (n < 10000) return numberToWords(Math.floor(n / 1000)) + " thousand" + (n % 1000 ? " " + numberToWords(n % 1000) : "");
+  return String(n); // very large numbers: leave digits, TTS engines handle them
+}
+
+// Make raw script text speakable: expand abbreviations/numbers/symbols,
+// strip markdown and URLs, keep Devanagari (Hindi) text untouched.
+export function normalizeTextForSpeech(text) {
+  let t = String(text ?? "");
+  t = t.replace(/https?:\/\/\S+/g, " ");                       // URLs are not speakable
+  t = t.replace(/[*_`#>|]/g, " ");                             // markdown noise
+  t = t.replace(/&/g, " and ");
+  t = t.replace(/(\d+(?:\.\d+)?)\s*%/g, (_, n) => `${spokenNumber(n)} percent`);
+  t = t.replace(/\$\s?(\d+(?:\.\d+)?)/g, (_, n) => `${spokenNumber(n)} dollars`);
+  t = t.replace(/\b\d{1,4}\b/g, (n) => numberToWords(Number(n)));
+  t = t.replace(/\b(?:Dr|Mr|Mrs|Ms|St|vs|etc|approx|dept)\./gi, (m) => ABBREVIATIONS[m.toLowerCase()] ?? m);
+  t = t.replace(/\be\.g\./gi, "for example").replace(/\bi\.e\./gi, "that is");
+  t = t.replace(/\s+/g, " ").trim();
+  return t;
+}
+
+function spokenNumber(n) {
+  const [int, frac] = String(n).split(".");
+  let out = numberToWords(Number(int));
+  if (frac) out += " point " + [...frac].map((d) => ONES[Number(d)]).join(" ");
+  return out;
+}
+
+export function detectLanguage(text) {
+  const s = String(text ?? "");
+  const devanagari = (s.match(/[\u0900-\u097F]/g) || []).length;
+  const latin = (s.match(/[A-Za-z]/g) || []).length;
+  if (devanagari > 0 && devanagari >= latin * 0.3) return "hi";
+  return "en";
+}
+
+// Split into speakable chunks: sentences first (incl. Hindi danda ।),
+// then long sentences at commas/semicolons so the voice can breathe.
+export function splitSentences(text) {
+  const t = String(text ?? "").trim();
+  if (!t) return [];
+  const raw = t.match(/[^.!?…।]+[.!?…।]+["')\]]*|[^.!?…।]+$/g) || [t];
+  const out = [];
+  for (const sentence of raw) {
+    const s = sentence.trim();
+    if (!s) continue;
+    if (s.length <= 120) { out.push(s); continue; }
+    let buf = "";
+    const pushBuf = () => { if (buf.trim()) out.push(buf.trim()); buf = ""; };
+    for (const part of s.split(/(?<=[,;:—–-])\s+/)) {
+      if (part.length > 120) { // no punctuation to breathe at: split on words
+        pushBuf();
+        let w = "";
+        for (const word of part.split(/\s+/)) {
+          if ((w + " " + word).trim().length > 120 && w) { out.push(w.trim()); w = word; }
+          else w = w ? `${w} ${word}` : word;
+        }
+        buf = w;
+      } else if ((buf + " " + part).trim().length > 120 && buf) { pushBuf(); buf = part; }
+      else buf = buf ? `${buf} ${part}` : part;
+    }
+    pushBuf();
+  }
+  return out;
+}
+
+export const EMOTIONS = {
+  narrator:  { pitch: 1.0,  rate: 0.98, variation: 0.05, pauseScale: 1.0 },
+  happy:     { pitch: 1.12, rate: 1.06, variation: 0.09, pauseScale: 0.8 },
+  sad:       { pitch: 0.9,  rate: 0.88, variation: 0.04, pauseScale: 1.35 },
+  calm:      { pitch: 0.96, rate: 0.92, variation: 0.03, pauseScale: 1.25 },
+  energetic: { pitch: 1.08, rate: 1.12, variation: 0.1,  pauseScale: 0.7 },
+  dramatic:  { pitch: 0.94, rate: 0.9,  variation: 0.12, pauseScale: 1.5 },
+};
+
+function pauseAfter(chunk) {
+  if (/…|\.\.\./.test(chunk)) return 520;
+  if (/[!?।]$/.test(chunk)) return 380;
+  if (/\.$/.test(chunk)) return 340;
+  if (/[,;:—–-]$/.test(chunk)) return 190;
+  return 260;
+}
+
+// Build a prosody plan: per-chunk pitch/rate with seeded natural variation
+// and breath pauses, so speech never sounds like one flat robotic line.
+export function buildProsodyPlan(text, { emotion = "narrator", basePitch = 1, baseRate = 1, seed = "vocals" } = {}) {
+  const preset = EMOTIONS[emotion] ?? EMOTIONS.narrator;
+  const rand = seededRandom(seed);
+  const chunks = splitSentences(text);
+  return chunks.map((chunk, i) => {
+    const drift = (rand() * 2 - 1) * preset.variation;
+    const questionLift = /\?$/.test(chunk) ? 0.06 : 0;
+    const exclaimLift = /!$/.test(chunk) ? 0.04 : 0;
+    return {
+      text: chunk,
+      pitch: clamp(basePitch * preset.pitch * (1 + drift) + questionLift + exclaimLift, 0.5, 2),
+      rate: clamp(baseRate * preset.rate * (1 + drift * 0.7), 0.5, 1.8),
+      pauseMs: Math.round(pauseAfter(chunk) * preset.pauseScale),
+      index: i,
+    };
+  });
+}
+
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+// Estimate spoken duration (seconds) — used for UI hints and chunking.
+export function estimateSpeechSeconds(text, rate = 1) {
+  const words = String(text ?? "").trim().split(/\s+/).filter(Boolean).length;
+  return words === 0 ? 0 : Math.round((words / (150 * clamp(rate, 0.5, 1.8))) * 600) / 10;
+}
+
+// Chunk text for TTS APIs: sentence-aware, each chunk under maxChars.
+export function chunkForTts(text, maxChars = 280) {
+  const chunks = [];
+  let buf = "";
+  for (const s of splitSentences(text)) {
+    if ((buf + " " + s).trim().length > maxChars && buf) { chunks.push(buf.trim()); buf = s; }
+    else buf = buf ? `${buf} ${s}` : s;
+  }
+  if (buf.trim()) chunks.push(buf.trim());
+  return chunks;
+}
+
+// ---------------- Mix quality: loudness, fades, soft limiting ----------------
+
+export function rmsLevel(samples) {
+  if (!samples.length) return 0;
+  let sum = 0;
+  for (const v of samples) sum += v * v;
+  return Math.sqrt(sum / samples.length);
+}
+
+// Loudness-style normalization: scale so RMS hits targetDb (dBFS),
+// with a peak ceiling so it never clips.
+export function loudnessNormalize(samples, targetDb = -16, ceiling = 0.95) {
+  const out = Float32Array.from(samples);
+  const rms = rmsLevel(out);
+  if (rms === 0) return out;
+  const target = Math.pow(10, targetDb / 20);
+  let g = target / rms;
+  let peak = 0;
+  for (const v of out) peak = Math.max(peak, Math.abs(v));
+  if (peak * g > ceiling) g = ceiling / peak;
+  for (let i = 0; i < out.length; i++) out[i] *= g;
+  return out;
+}
+
+export function applyFades(samples, sampleRate = 44100, fadeInSec = 0.05, fadeOutSec = 0.15) {
+  const out = Float32Array.from(samples);
+  const fi = Math.min(out.length, Math.round(fadeInSec * sampleRate));
+  const fo = Math.min(out.length - fi, Math.round(fadeOutSec * sampleRate));
+  for (let i = 0; i < fi; i++) out[i] *= i / fi;
+  for (let i = 0; i < fo; i++) out[out.length - 1 - i] *= i / fo;
+  return out;
+}
+
+export function softClip(samples, drive = 1.2) {
+  const out = Float32Array.from(samples);
+  const norm = Math.tanh(drive);
+  for (let i = 0; i < out.length; i++) {
+    const x = out[i];
+    out[i] = Math.abs(x) >= 1 ? Math.sign(x) : Math.tanh(x * drive) / norm;
+  }
+  return out;
+}
+
+export function concatChannels(buffers) {
+  const total = buffers.reduce((a, b) => a + b.length, 0);
+  const out = new Float32Array(total);
+  let off = 0;
+  for (const b of buffers) { out.set(b, off); off += b.length; }
+  return out;
+}
+
 // ---------------- Browser UI ----------------
 if (typeof document !== "undefined") {
   const $ = (id) => document.getElementById(id);
@@ -157,15 +354,42 @@ if (typeof document !== "undefined") {
   }
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 
+  let previewTimer = null;
+  function stopPreview() {
+    speechSynthesis.cancel();
+    if (previewTimer) { clearTimeout(previewTimer); previewTimer = null; }
+  }
+  $("stopBtn")?.addEventListener("click", () => { stopPreview(); setPet("idle", "Preview stopped."); });
+
   $("previewBtn").addEventListener("click", () => {
-    const text = applyPronunciation($("script").value, parsePronunciation($("pron").value));
+    const raw = applyPronunciation($("script").value, parsePronunciation($("pron").value));
+    const text = normalizeTextForSpeech(raw);
     if (!text.trim()) return;
-    const u = new SpeechSynthesisUtterance(text);
-    const v = speechSynthesis.getVoices()[Number($("voiceSel").value)]; if (v) u.voice = v;
-    u.pitch = Number($("pitch").value); u.rate = Number($("rate").value);
-    u.onstart = () => setPet("listening", "Preview playing…");
-    u.onend = () => setPet("done", "Preview done!");
-    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    stopPreview();
+    const lang = detectLanguage(text);
+    const voices = speechSynthesis.getVoices();
+    let v = voices[Number($("voiceSel").value)];
+    if (lang === "hi" && (!v || !v.lang.toLowerCase().startsWith("hi"))) {
+      v = voices.find((x) => x.lang.toLowerCase().startsWith("hi")) || v;
+    }
+    const plan = buildProsodyPlan(text, {
+      emotion: $("emotion")?.value ?? "narrator",
+      basePitch: Number($("pitch").value), baseRate: Number($("rate").value),
+    });
+    setPet("listening", `Preview playing (${lang === "hi" ? "Hindi" : "English"}, ~${estimateSpeechSeconds(text, Number($("rate").value))}s)…`);
+    let i = 0;
+    const speakNext = () => {
+      if (i >= plan.length) { setPet("done", "Preview done!"); return; }
+      const seg = plan[i++];
+      const u = new SpeechSynthesisUtterance(seg.text);
+      if (v) u.voice = v;
+      u.lang = lang === "hi" ? "hi-IN" : "en-US";
+      u.pitch = seg.pitch; u.rate = seg.rate;
+      u.onend = () => { previewTimer = setTimeout(speakNext, seg.pauseMs); };
+      u.onerror = () => { previewTimer = setTimeout(speakNext, seg.pauseMs); };
+      speechSynthesis.speak(u);
+    };
+    speakNext();
   });
 
   // Record / upload voice
@@ -201,18 +425,36 @@ if (typeof document !== "undefined") {
     const key = $("aiKey").value.trim();
     if (!base || !key) { $("voiceStatus").textContent = "Add your AI base URL + API key in Settings first."; return; }
     setPet("generating", "Asking your AI for studio voice…");
-    const text = applyPronunciation($("script").value, parsePronunciation($("pron").value));
+    const text = normalizeTextForSpeech(applyPronunciation($("script").value, parsePronunciation($("pron").value)));
+    const chunks = chunkForTts(text);
+    const fetchChunk = async (chunk) => {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 60000);
+        try {
+          const res = await fetch(`${base}/audio/speech`, {
+            method: "POST", signal: ctrl.signal,
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+            body: JSON.stringify({ model: $("aiModel").value.trim() || "tts-1", voice: $("aiVoice").value.trim() || "alloy", input: chunk }),
+          });
+          clearTimeout(timer);
+          if (!res.ok) throw new Error(`AI request failed (${res.status})`);
+          return await audioCtx().decodeAudioData(await res.arrayBuffer());
+        } catch (e) { clearTimeout(timer); if (attempt === 1) throw e; }
+      }
+    };
     try {
-      const res = await fetch(`${base}/audio/speech`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-        body: JSON.stringify({ model: $("aiModel").value.trim() || "tts-1", voice: $("aiVoice").value.trim() || "alloy", input: text }),
-      });
-      if (!res.ok) throw new Error(`AI request failed (${res.status})`);
-      const blob = await res.blob();
-      state.voiceBuffer = await audioCtx().decodeAudioData(await blob.arrayBuffer());
+      const buffers = [];
+      for (let i = 0; i < chunks.length; i++) {
+        $("voiceStatus").textContent = `Generating studio voice… part ${i + 1} of ${chunks.length}`;
+        buffers.push(await fetchChunk(chunks[i]));
+      }
+      const sr = buffers[0].sampleRate;
+      const joined = concatChannels(buffers.map((b) => b.getChannelData(0)));
+      state.voiceBuffer = audioCtx().createBuffer(1, joined.length, sr);
+      state.voiceBuffer.copyToChannel(joined, 0);
       state.aiUsed = true;
-      $("voiceStatus").textContent = "AI voice generated and loaded for mixing. This export will be labelled AI-generated.";
+      $("voiceStatus").textContent = `AI voice generated (${state.voiceBuffer.duration.toFixed(1)}s, ${chunks.length} part${chunks.length > 1 ? "s" : ""}) and loaded for mixing. This export will be labelled AI-generated.`;
       setPet("done", "AI voice ready!");
     } catch (err) {
       $("voiceStatus").textContent = String(err.message || err);
@@ -288,9 +530,9 @@ if (typeof document !== "undefined") {
     }
     const rendered = await off.startRendering();
     const chans = [rendered.getChannelData(0), rendered.getChannelData(1)];
-    const peak = Math.max(...chans.map((c) => Math.max(...Array.from(c.slice(0, 50000)).map(Math.abs))));
-    const norm = chans.map((c) => normalizeSamples(c, peak > 0 ? 0.89 : 0.89));
-    return encodeWav(norm, 44100);
+    // Mastering chain: loudness normalize -> soft limiting -> fades.
+    const mastered = chans.map((c) => applyFades(softClip(loudnessNormalize(c, -16, 0.95)), 44100));
+    return encodeWav(mastered, 44100);
   }
 
   $("exportWav").addEventListener("click", async () => {
