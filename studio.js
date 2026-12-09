@@ -320,6 +320,8 @@ if (typeof document !== "undefined" && document.getElementById("studio")) {
   }
   document.addEventListener("keydown", (e) => {
     if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
+    // Forge Synth owns A-L while its keyboard toggle is on (see synth.js).
+    if (document.getElementById("synKeyboardEnabled")?.checked) return;
     const midi = keyboardMidi(e.key, 60);
     if (midi !== null) previewNote(scaleMidi(midi, project.key));
   });

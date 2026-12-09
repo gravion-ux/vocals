@@ -132,6 +132,82 @@
     <p id="studioStatus" class="status">Project auto-saves in your browser. Oscillator + noise instruments, WebAudio FX chain.</p>
   </section>
 
+  <section class="panel glass" id="synth">
+    <h2>🎹 Forge Synth — WebAudio Synth Plugin</h2>
+    <p class="status">Original dual-oscillator synth by Priyanshu Kumar Thakur: bandlimited PeriodicWave oscillators (harmonic series truncated below Nyquist per note), unison with stereo spread, filter + amp ADSR envelopes, LFO routed to filter and pitch, and delay + reverb sends. Play the on-screen keys, or use computer keys A–L (W/E/T/Y/U/O/P are the black keys, Z/X shifts octave).</p>
+    <div class="row">
+      <label>Preset <select id="synPresetSel"></select></label>
+      <label>Preset name <input id="synPresetName" maxlength="60" value="Init Patch"></label>
+      <button id="synSavePreset" class="btn ghost">Save preset</button>
+      <button id="synDeletePreset" class="btn ghost">Delete saved</button>
+      <button id="synExportPreset" class="btn ghost">Export JSON</button>
+      <label class="btn ghost file">Import JSON <input id="synImportPreset" type="file" accept="application/json" hidden></label>
+    </div>
+    <h3>Oscillators</h3>
+    <div class="row">
+      <label>Osc 1 wave <select id="synOsc1Wave"><option>sine</option><option>triangle</option><option selected>sawtooth</option><option>square</option></select></label>
+      <label>Osc 1 octave <input id="synOsc1Octave" type="number" min="-2" max="2" step="1" value="0"></label>
+      <label>Osc 1 semitone <input id="synOsc1Semi" type="number" min="-12" max="12" step="1" value="0"></label>
+      <label>Osc 1 detune (cents) <input id="synOsc1Detune" type="range" min="-100" max="100" step="1" value="0"></label>
+      <label>Osc 1 level <input id="synOsc1Level" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+    </div>
+    <div class="row">
+      <label>Osc 2 wave <select id="synOsc2Wave"><option>sine</option><option>triangle</option><option>sawtooth</option><option selected>square</option></select></label>
+      <label>Osc 2 octave <input id="synOsc2Octave" type="number" min="-2" max="2" step="1" value="-1"></label>
+      <label>Osc 2 semitone <input id="synOsc2Semi" type="number" min="-12" max="12" step="1" value="0"></label>
+      <label>Osc 2 detune (cents) <input id="synOsc2Detune" type="range" min="-100" max="100" step="1" value="7"></label>
+      <label>Osc 2 level <input id="synOsc2Level" type="range" min="0" max="1" step="0.01" value="0.35"></label>
+    </div>
+    <div class="row">
+      <label>Unison voices <input id="synUnisonVoices" type="range" min="1" max="7" step="1" value="3"></label>
+      <label>Unison detune (cents) <input id="synUnisonDetune" type="range" min="0" max="100" step="1" value="18"></label>
+      <label>Unison stereo spread <input id="synUnisonSpread" type="range" min="0" max="1" step="0.01" value="0.6"></label>
+    </div>
+    <h3>Filter + envelopes</h3>
+    <div class="row">
+      <label>Filter type <select id="synFilterType"><option selected>lowpass</option><option>highpass</option><option>bandpass</option><option>notch</option></select></label>
+      <label>Cutoff (Hz) <input id="synCutoff" type="range" min="40" max="16000" step="10" value="3200"></label>
+      <label>Resonance Q <input id="synResonance" type="range" min="0.1" max="24" step="0.1" value="1.2"></label>
+      <label>Filter env amount (octaves) <input id="synFilterEnvAmt" type="range" min="-4" max="6" step="0.1" value="2.2"></label>
+    </div>
+    <div class="row">
+      <label>Amp attack <input id="synAmpA" type="range" min="0.001" max="4" step="0.001" value="0.01"></label>
+      <label>Amp decay <input id="synAmpD" type="range" min="0.001" max="4" step="0.001" value="0.18"></label>
+      <label>Amp sustain <input id="synAmpS" type="range" min="0" max="1" step="0.01" value="0.72"></label>
+      <label>Amp release <input id="synAmpR" type="range" min="0.001" max="8" step="0.001" value="0.35"></label>
+    </div>
+    <div class="row">
+      <label>Filter attack <input id="synFiltA" type="range" min="0.001" max="4" step="0.001" value="0.005"></label>
+      <label>Filter decay <input id="synFiltD" type="range" min="0.001" max="4" step="0.001" value="0.28"></label>
+      <label>Filter sustain <input id="synFiltS" type="range" min="0" max="1" step="0.01" value="0.25"></label>
+      <label>Filter release <input id="synFiltR" type="range" min="0.001" max="8" step="0.001" value="0.3"></label>
+    </div>
+    <h3>LFO + sends</h3>
+    <div class="row">
+      <label>LFO wave <select id="synLfoWave"><option selected>sine</option><option>triangle</option><option>square</option><option>sawtooth</option></select></label>
+      <label>LFO rate (Hz) <input id="synLfoRate" type="range" min="0.01" max="30" step="0.01" value="5"></label>
+      <label>LFO → filter <input id="synLfoFilter" type="range" min="0" max="1" step="0.01" value="0.15"></label>
+      <label>LFO → pitch <input id="synLfoPitch" type="range" min="0" max="1" step="0.01" value="0"></label>
+    </div>
+    <div class="row">
+      <label>Delay time (s) <input id="synDelayTime" type="range" min="0.01" max="2" step="0.01" value="0.34"></label>
+      <label>Delay feedback <input id="synDelayFb" type="range" min="0" max="0.9" step="0.01" value="0.35"></label>
+      <label>Delay send <input id="synDelayMix" type="range" min="0" max="1" step="0.01" value="0.18"></label>
+      <label>Reverb decay (s) <input id="synReverbDecay" type="range" min="0.1" max="8" step="0.1" value="2.4"></label>
+      <label>Reverb send <input id="synReverbMix" type="range" min="0" max="1" step="0.01" value="0.22"></label>
+      <label>Master volume <input id="synMaster" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+    </div>
+    <div class="row">
+      <label class="consent"><input id="synKeyboardEnabled" type="checkbox" checked> Computer keyboard plays Forge Synth (uncheck to give A–L back to the Studio piano roll)</label>
+      <button id="synOctaveDown" class="btn ghost">Octave −</button>
+      <button id="synOctaveUp" class="btn ghost">Octave +</button>
+      <button id="synPanic" class="btn ghost">■ All notes off</button>
+    </div>
+    <p class="status" id="synOctaveLabel">Base note C4 · Z/X shifts octave</p>
+    <div id="synKeyboard" class="synth-keyboard" aria-label="Forge Synth on-screen keyboard"></div>
+    <p id="synthStatus" class="status">Presets save in this browser (localStorage) and export/import as JSON. Click a key or press A–L to play.</p>
+  </section>
+
   <section class="panel glass credits">
     <h2>Credits</h2>
     <p>Created by <strong>Priyanshu Kumar Thakur (Gravion)</strong>. Pet companion “Forge” keeps you company while you create. Built with WebAudio, MediaRecorder and the Web Speech API — no accounts, no uploads in local mode.</p>
@@ -139,5 +215,6 @@
 </main>
 <script type="module" src="app.js"></script>
 <script type="module" src="studio.js"></script>
+<script type="module" src="synth.js"></script>
 </body>
 </html>
