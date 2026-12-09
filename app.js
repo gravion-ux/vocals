@@ -60,10 +60,16 @@ export function generateBeatPattern({ seed = 1, mood = "chill", genre = "lofi", 
   const drums = { kick: [], snare: [], hat: [] };
   const bass = [];
   const chords = [];
+  const arpeggio = [];
   for (let bar = 0; bar < bars; bar++) {
     const base = bar * stepsPerBar;
     const chordRoot = root + prog[bar % prog.length];
-    chords.push({ step: base, notes: chordNotes(root, prog[bar % prog.length]) });
+    const notes = chordNotes(root, prog[bar % prog.length]);
+    chords.push({ step: base, notes });
+    if (genre === "barish" || genre === "cinematic") {
+      const shape = [0, 1, 2, 1, 0, 1, 2, 1];
+      shape.forEach((idx, i) => arpeggio.push({ step: base + i * 2, note: notes[idx] + 12, velocity: 0.55 + (i % 4) * 0.1 }));
+    }
     for (let s = 0; s < stepsPerBar; s++) {
       const step = base + s;
       if (genre === "trap") {
@@ -74,6 +80,10 @@ export function generateBeatPattern({ seed = 1, mood = "chill", genre = "lofi", 
         if (s % 4 === 0) drums.kick.push(step);
         if (s === 4 || s === 12) drums.snare.push(step);
         if (s % 2 === 0) drums.hat.push(step);
+      } else if (genre === "barish") { // rain ballad: soft half-time pulse, sparse hats
+        if (s === 0 || s === 8) drums.kick.push(step);
+        if (s === 4 || s === 12) drums.snare.push(step);
+        if (s % 4 === 2) drums.hat.push(step);
       } else if (genre === "cinematic") {
         if (s === 0) drums.kick.push(step);
         if (s === 8 && rand() > 0.4) drums.snare.push(step);
@@ -88,7 +98,7 @@ export function generateBeatPattern({ seed = 1, mood = "chill", genre = "lofi", 
   }
   const fills = [];
   for (let bar = 0; bar < bars; bar++) fills.push(...drumFillSteps(bar, bars));
-  return { seed, mood, genre, bpm, key, bars, stepsPerBar, totalSteps: bars * stepsPerBar, drums, bass, chords, fills };
+  return { seed, mood, genre, bpm, key, bars, stepsPerBar, totalSteps: bars * stepsPerBar, drums, bass, chords, arpeggio, fills };
 }
 
 export function noteToFreq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
@@ -387,7 +397,7 @@ export function swingDelaySec(step, bpm = 90, swing = 0) {
   const spb = 60 / clamp(bpm, 40, 220) / 4;
   return step % 2 === 1 ? spb * clamp(swing, 0, 0.5) : 0;
 }
-export const GENRE_SWING = { lofi: 0.14, trap: 0.05, pop: 0.02, cinematic: 0 };
+export const GENRE_SWING = { lofi: 0.14, trap: 0.05, pop: 0.02, cinematic: 0, barish: 0.08 };
 
 // Seeded pentatonic melody over the chord progression — the topline layer
 // that makes a procedural beat feel like a song instead of a loop.
@@ -698,6 +708,25 @@ export function glueCompressDb(inputDb, { thresholdDb = -14, ratio = 3, kneeDb =
   return inputDb - (1 - 1 / ratio) * (x * x) / (2 * kneeDb);
 }
 
+
+// Full-length instrumental plan (v1.6.0): section bars sized to a target
+// duration (reference ballads run ~2:15-2:40 at streaming loudness
+// about -14 LUFS), with per-section layers from SECTION_LAYERS.
+export function buildInstrumentalPlan({ style = "barish", bpm = 82, key = "D", targetSeconds = 150 } = {}) {
+  const barSec = 240 / bpm;
+  const totalBars = Math.max(16, Math.round(targetSeconds / barSec));
+  const shape = [["intro",0.08],["verse",0.22],["pre-chorus",0.12],["chorus",0.22],["verse",0.14],["final-chorus",0.16],["outro",0.06]];
+  let used = 0;
+  const sections = shape.map(([name, frac], i) => {
+    const bars = i === shape.length - 1 ? totalBars - used : Math.max(2, Math.round(totalBars * frac));
+    used += bars;
+    const arr = sectionArrangement(name);
+    return { section: name, bars, startBar: used - bars, energy: arr.energy, layers: arr.layers };
+  });
+  return { style, bpm, key, totalBars, durationSec: Math.round(totalBars * barSec * 10) / 10,
+    loudnessTargetLufs: -14, truePeakDb: -1, sections };
+}
+
 // ---------------- Browser UI ----------------
 if (typeof document !== "undefined") {
   const $ = (id) => document.getElementById(id);
@@ -855,6 +884,7 @@ if (typeof document !== "undefined") {
     for (const s of pattern.fills ?? []) snare(at(s));
     for (const b of pattern.bass) tone(at(b.step), b.note, spb * 3, 0.35 * arrangementEnergy(Math.floor(b.step / 16), pattern.bars), "triangle");
     for (const c of pattern.chords) for (const n of c.notes) tone(at(c.step), n, spb * 14, 0.07, "sine");
+    for (const a of pattern.arpeggio ?? []) tone(at(a.step), a.note, spb * 2, 0.08 * a.velocity, "sine");
     if (opts.melody !== false) for (const m of generateMelody(pattern)) tone(at(m.step), m.note, spb * m.len, 0.11 * m.velocity * arrangementEnergy(Math.floor(m.step / 16), pattern.bars), "triangle");
     return pattern.totalSteps * spb;
   }

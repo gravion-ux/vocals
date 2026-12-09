@@ -38,3 +38,17 @@ test("glue compression is soft-knee and monotonic", () => {
   assert.ok(glueCompressDb(0) < 0 && glueCompressDb(0) > -14);
   assert.ok(glueCompressDb(-10) < glueCompressDb(-5));
 });
+
+import { buildInstrumentalPlan, generateBeatPattern } from "../app.js";
+test("instrumental plan hits full-song duration with section layers", () => {
+  const plan = buildInstrumentalPlan({ targetSeconds: 157 });
+  assert.ok(plan.durationSec > 140 && plan.durationSec < 175);
+  assert.equal(plan.sections.reduce((a, s) => a + s.bars, 0), plan.totalBars);
+  assert.ok(plan.sections.at(-2).layers.includes("octave-lead"));
+  assert.equal(plan.loudnessTargetLufs, -14);
+});
+test("barish genre has arpeggio and sparse hats", () => {
+  const p = generateBeatPattern({ genre: "barish", mood: "sad", bars: 4 });
+  assert.equal(p.arpeggio.length, 32);
+  assert.ok(p.drums.hat.length < 32);
+});
