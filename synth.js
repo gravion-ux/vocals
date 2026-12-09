@@ -519,7 +519,7 @@ export class ForgeSynth {
       });
     }
 
-    this.voices.set(note, { oscillators, lfo, filter, amp, startedAt: now, velocity: vel });
+    this.voices.set(note, { oscillators, lfo, filter, amp, startedAt: now, velocity: vel, preset: p });
     return note;
   }
 
@@ -529,13 +529,21 @@ export class ForgeSynth {
     if (!voice || !this.ctx) return false;
     this.voices.delete(note);
     const now = this.ctx.currentTime;
-    const release = immediate ? 0.03 : this.preset.ampEnv.release;
+    const preset = voice.preset || this.preset;
+    const release = immediate ? 0.03 : preset.ampEnv.release;
     const elapsed = now - voice.startedAt;
-    const level = voice.velocity * envelopeValueAt(this.preset.ampEnv, elapsed);
+    const level = voice.velocity * envelopeValueAt(preset.ampEnv, elapsed);
     voice.amp.gain.cancelScheduledValues(now);
     voice.amp.gain.setValueAtTime(Math.max(0.0001, level), now);
     voice.amp.gain.exponentialRampToValueAtTime(0.0001, now + release);
-    const stopAt = now + release + 0.05;
+    // Filter envelope releases back to the base cutoff over its own time.
+    const filterRelease = immediate ? 0.03 : preset.filterEnv.release;
+    const cutoffNow = modulatedCutoffHz(preset.filter, envelopeValueAt(preset.filterEnv, elapsed), this.ctx.sampleRate);
+    voice.filter.frequency.cancelScheduledValues(now);
+    voice.filter.frequency.setValueAtTime(Math.max(30, cutoffNow), now);
+    voice.filter.frequency.exponentialRampToValueAtTime(
+      Math.max(30, modulatedCutoffHz(preset.filter, 0, this.ctx.sampleRate)), now + filterRelease);
+    const stopAt = now + Math.max(release, filterRelease) + 0.05;
     for (const osc of voice.oscillators) { try { osc.stop(stopAt); } catch { /* already stopped */ } }
     try { voice.lfo.stop(stopAt); } catch { /* already stopped */ }
     const cleanup = () => {
