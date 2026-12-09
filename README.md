@@ -11,6 +11,7 @@ A modern premium web studio for voice + song creation — record or clone a voic
 - **Beat Lab** — procedural instrumental generator (WebAudio): mood, genre, BPM, key and seed. Same seed = same beat. Seeded pentatonic melody topline over the progression, genre swing (lofi lays back, pop stays straight), arrangement dynamics (intro/verse/chorus energy), and minor chords on minor degrees.
 - **Mix & Master** — voice/beat gains, stereo pan, reverb, compression, then a mastering chain: DC removal, 70 Hz high-pass, mid/side stereo widening, loudness presets (Streaming −14 dB / Podcast −16 dB / Loud −11 dB), lookahead peak limiting, fades and TPDF-dithered 16-bit WAV export. MP4/WebM recording uses your browser's MediaRecorder and is labelled with the actual format produced.
 - **Bring Your Own AI** — connect any OpenAI-compatible TTS endpoint with your own API key (stored only in your browser) for studio-grade voice quality. Endpoint URLs are validated before use (https anywhere, http only for localhost self-hosted servers like Kokoro), and browser voices are auto-ranked so natural/neural voices win. Long scripts are chunked sentence-by-sentence with timeout + retry and stitched seamlessly — point it at a self-hosted Kokoro server for fast, natural Hindi + English voices.
+- **Singing layer** — `[Verse]` / `[Chorus]` lyrics parse into sections and expand into a full arrangement plan (intro → verse → pre-chorus → chorus → verse → final chorus → outro, 40 bars with per-section energy). Every lyric line gets a seeded melody contour on the song scale, beat timing, breath gaps, pitch contour and vibrato settings (rate, depth, onset — chorus lines sing wider than verse lines). Formant-safe pitch shifting keeps shifted vocals human, drum fills land on phrase transitions, and BYO singing endpoints (DiffSinger/OpenUTAU-style or OpenAI-compatible) are validated with the same https/localhost rules as TTS.
 - **Pet companion** — Forge the orb pet reacts while you record, generate and export. Rename him anytime.
 
 ## How it compares
@@ -28,6 +29,7 @@ A modern premium web studio for voice + song creation — record or clone a voic
 
 - **Local mode** = browser TTS preview + your recorded/uploaded voice + procedural beats + real WAV mix/export. It is free, private, and needs no key — but browser TTS will sound like browser TTS.
 - **Studio-grade voice cloning** comes from BYO AI mode with your own API key and endpoint. Vocals itself ships no AI model.
+- **Singing** — the singing layer plans melody, timing and vibrato and can drive your own singing endpoint; it is not itself a singing model, so local renders will not match a dedicated song-generation model's vocal naturalness.
 - AI-generated exports carry an `ai-generated` disclosure in the filename. A consent checkbox ("I own this voice or have permission to use it") gates clone/export actions.
 
 ## Usage

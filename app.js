@@ -86,7 +86,9 @@ export function generateBeatPattern({ seed = 1, mood = "chill", genre = "lofi", 
       else if (s === 14 && rand() > 0.5) bass.push({ step, note: chordRoot + 7 });
     }
   }
-  return { seed, mood, genre, bpm, key, bars, stepsPerBar, totalSteps: bars * stepsPerBar, drums, bass, chords };
+  const fills = [];
+  for (let bar = 0; bar < bars; bar++) fills.push(...drumFillSteps(bar, bars));
+  return { seed, mood, genre, bpm, key, bars, stepsPerBar, totalSteps: bars * stepsPerBar, drums, bass, chords, fills };
 }
 
 export function noteToFreq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
@@ -485,6 +487,118 @@ export function analyzeLoudness(samples) {
   return { rmsDb: db(rms), peakDb: db(peak), crestDb: peak > 0 && rms > 0 ? Math.round((db(peak) - db(rms)) * 10) / 10 : 0 };
 }
 
+// ---------------- Singing layer: structure, melody plan, vibrato ----------------
+
+// Parse [Verse] / [Chorus] style lyric sections. Untagged lyrics are one verse.
+export function parseLyricsSections(text) {
+  const sections = [];
+  let current = { name: "verse", lines: [] };
+  for (const raw of String(text ?? "").split(/\r?\n/)) {
+    const line = raw.trim();
+    const head = line.match(/^\[([^\]]+)\]$/);
+    if (head) {
+      if (current.lines.length) sections.push(current);
+      current = { name: head[1].trim().toLowerCase().replace(/\s+/g, "-"), lines: [] };
+    } else if (line) current.lines.push(line);
+  }
+  if (current.lines.length) sections.push(current);
+  return sections;
+}
+
+// Expand verse/chorus lyrics into a full song arrangement plan — the
+// intro -> verse -> pre-chorus -> chorus -> verse -> final chorus -> outro
+// shape full-song generators use, with per-section energy for dynamics.
+export function expandSongStructure(sections = []) {
+  const byName = (n) => sections.find((s) => s.name.includes(n));
+  const verse = byName("verse") ?? sections[0];
+  const chorus = byName("chorus");
+  if (!verse) return [];
+  if (!chorus) {
+    return [
+      { name: "intro", bars: 2, energy: 0.45, lines: [] },
+      { name: verse.name, bars: 8, energy: 0.85, lines: verse.lines },
+      { name: "outro", bars: 2, energy: 0.5, lines: verse.lines.slice(-1) },
+    ];
+  }
+  const pre = byName("pre-chorus") ?? byName("prechorus");
+  return [
+    { name: "intro", bars: 2, energy: 0.45, lines: [] },
+    { name: "verse", bars: 8, energy: 0.78, lines: verse.lines },
+    { name: "pre-chorus", bars: 4, energy: 0.88, lines: pre ? pre.lines : verse.lines.slice(-2) },
+    { name: "chorus", bars: 8, energy: 1, lines: chorus.lines },
+    { name: "verse", bars: 8, energy: 0.82, lines: verse.lines },
+    { name: "final-chorus", bars: 8, energy: 1, lines: chorus.lines },
+    { name: "outro", bars: 2, energy: 0.5, lines: chorus.lines.slice(-1) },
+  ];
+}
+
+// Vibrato depth (cents) at a point inside a held note: silent onset,
+// smooth ramp-in, then a natural ~5.5 Hz wobble. This is what separates
+// a sung line from a pitch-shifted spoken one.
+export function vibratoCentsAt(seconds, { rateHz = 5.5, depthCents = 30, onsetSec = 0.18 } = {}) {
+  const t = Number(seconds) || 0;
+  if (t <= onsetSec) return 0;
+  const ramp = Math.min(1, (t - onsetSec) / 0.25);
+  return Math.sin(2 * Math.PI * rateHz * (t - onsetSec)) * depthCents * ramp;
+}
+
+// Pitch shift that keeps formants near the original voice, so shifted
+// vocals stay human instead of turning chipmunk/deep-voice.
+export function formantSafePitch(semitones = 0) {
+  const st = clamp(Number(semitones) || 0, -7, 7);
+  return { semitones: st, ratio: Math.pow(2, st / 12), formantRatio: Math.pow(2, (st * 0.35) / 12) };
+}
+
+// Build a singing plan: every lyric line gets a seeded melody contour on
+// the song scale, beat timing, breath gaps and vibrato settings, ready to
+// drive a BYO singing endpoint (DiffSinger/OpenUTAU-style) or local render.
+export function buildSingingPlan(lyrics, { bpm = 95, key = "D", mood = "cinematic", seed = "vocals" } = {}) {
+  const sections = parseLyricsSections(lyrics);
+  const rand = seededRandom(`${seed}-singing`);
+  const root = 60 + (KEY_OFFSETS[key] ?? 0);
+  const scale = mood === "sad" || mood === "cinematic" ? [0, 3, 5, 7, 10] : PENTA;
+  const plan = [];
+  let beat = 0, degree = 2;
+  for (const section of sections) {
+    const chorus = section.name.includes("chorus");
+    for (const line of section.lines) {
+      const words = line.split(/\s+/).filter(Boolean);
+      const beats = clamp(Math.round(words.length * 0.5 * 2) / 2, 2, 8);
+      const notes = words.map((word, i) => {
+        degree = clamp(degree + Math.floor(rand() * 5) - 2 + (chorus && i === 0 ? 1 : 0), 0, scale.length * 2 - 1);
+        return { word, midi: root + scale[degree % scale.length] + 12 * Math.floor(degree / scale.length), beat: beat + (beats * i) / words.length };
+      });
+      plan.push({
+        section: section.name, line, startBeat: beat, beats,
+        startSec: Math.round((beat * 60 / clamp(bpm, 40, 220)) * 1000) / 1000,
+        notes,
+        vibrato: { rateHz: Math.round((5.2 + rand() * 0.6) * 10) / 10, depthCents: chorus ? 35 : 22, onsetSec: 0.18 },
+        pitchContourCents: [-40, -15, 0, chorus ? 20 : 10, 0],
+        breathAfterBeats: 0.5,
+      });
+      beat += beats + 0.5;
+    }
+  }
+  return plan;
+}
+
+// Validate a BYO singing endpoint with the same safety rules as TTS,
+// and detect DiffSinger/OpenUTAU-style routes from the URL shape.
+export function validateSingingEndpoint(raw) {
+  const check = validateTtsEndpoint(raw);
+  if (!check.ok) return check;
+  const u = check.url.toLowerCase();
+  const kind = u.includes("diffsinger") ? "diffsinger" : u.includes("openutau") || u.includes("utau") ? "openutau" : "openai-compatible";
+  return { ...check, kind };
+}
+
+// Drum-fill steps at section transitions (last bar of a phrase).
+export function drumFillSteps(bar, bars = 4) {
+  if (bars < 2 || bar !== bars - 1) return [];
+  const base = bar * 16;
+  return [base + 12, base + 13, base + 14, base + 15];
+}
+
 // ---------------- Browser UI ----------------
 if (typeof document !== "undefined") {
   const $ = (id) => document.getElementById(id);
@@ -639,6 +753,7 @@ if (typeof document !== "undefined") {
     for (const s of pattern.drums.kick) kick(at(s));
     for (const s of pattern.drums.snare) snare(at(s));
     for (const s of pattern.drums.hat) hat(at(s));
+    for (const s of pattern.fills ?? []) snare(at(s));
     for (const b of pattern.bass) tone(at(b.step), b.note, spb * 3, 0.35 * arrangementEnergy(Math.floor(b.step / 16), pattern.bars), "triangle");
     for (const c of pattern.chords) for (const n of c.notes) tone(at(c.step), n, spb * 14, 0.07, "sine");
     if (opts.melody !== false) for (const m of generateMelody(pattern)) tone(at(m.step), m.note, spb * m.len, 0.11 * m.velocity * arrangementEnergy(Math.floor(m.step / 16), pattern.bars), "triangle");
