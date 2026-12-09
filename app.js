@@ -123,7 +123,8 @@ export function encodeWav(channels, sampleRate = 44100) {
   let off = 44;
   for (let i = 0; i < frames; i++) {
     for (let c = 0; c < numCh; c++) {
-      const v = Math.max(-1, Math.min(1, channels[c][i]));
+      const dither = (Math.random() + Math.random() - 1) / 32768; // TPDF dither
+      const v = Math.max(-1, Math.min(1, channels[c][i] + dither));
       view.setInt16(off, v < 0 ? v * 0x8000 : v * 0x7fff, true);
       off += 2;
     }
@@ -329,6 +330,161 @@ export function concatChannels(buffers) {
   return out;
 }
 
+
+// ---------------- Advanced studio: voice pick, endpoint, melody, mastering ----------------
+
+// Built-in pronunciation for names/terms browser voices commonly mangle.
+// User dictionary always wins over these defaults.
+export const BUILTIN_PRONUNCIATION = {
+  priyanshu: "pree-yaan-shu", thakur: "thaa-kur", gravion: "gray-vee-on",
+  api: "ay-pee-eye", ai: "ay-eye", bpm: "beats per minute", wav: "wave",
+  mp3: "em-pee-three", youtube: "you-toob", github: "git-hub",
+};
+export function mergePronunciation(userDict = {}) {
+  return { ...BUILTIN_PRONUNCIATION, ...userDict };
+}
+
+// Score browser voices so the best-sounding one is picked automatically:
+// language match first, then natural/neural/premium engines, then local.
+export function scoreVoice(voice, lang = "en") {
+  const name = String(voice?.name ?? "").toLowerCase();
+  const vlang = String(voice?.lang ?? "").toLowerCase();
+  let score = 0;
+  if (vlang.startsWith(lang)) score += 50;
+  if (vlang === (lang === "hi" ? "hi-in" : "en-us")) score += 10;
+  if (/natural|neural|premium|enhanced|wavenet|studio/.test(name)) score += 30;
+  if (/google|microsoft/.test(name)) score += 8;
+  if (voice?.localService) score += 4;
+  if (/compact|espeak|robot/.test(name)) score -= 25;
+  return score;
+}
+export function rankVoices(voices = [], lang = "en") {
+  return [...voices].sort((a, b) => scoreVoice(b, lang) - scoreVoice(a, lang));
+}
+export function pickBestVoice(voices = [], lang = "en") {
+  return rankVoices(voices, lang)[0] ?? null;
+}
+
+// Validate a BYO TTS base URL before any key is sent anywhere:
+// https anywhere, http only for localhost (self-hosted Kokoro etc.).
+export function validateTtsEndpoint(raw) {
+  const url = String(raw ?? "").trim().replace(/\/+$/, "");
+  if (!url) return { ok: false, error: "Add your AI base URL first." };
+  let u;
+  try { u = new URL(url); } catch { return { ok: false, error: "Base URL is not a valid URL." }; }
+  const local = ["localhost", "127.0.0.1", "::1"].includes(u.hostname);
+  if (u.protocol !== "https:" && !(u.protocol === "http:" && local)) {
+    return { ok: false, error: "Use an https:// endpoint (http is allowed only for localhost, e.g. a self-hosted Kokoro server)." };
+  }
+  if (u.username || u.password) return { ok: false, error: "Remove credentials from the URL; use the API key field." };
+  return { ok: true, url: u.origin + u.pathname.replace(/\/+$/, "") };
+}
+
+// Swing: delay off-16ths for groove (0 = straight, ~0.12 = laid-back lofi).
+export function swingDelaySec(step, bpm = 90, swing = 0) {
+  const spb = 60 / clamp(bpm, 40, 220) / 4;
+  return step % 2 === 1 ? spb * clamp(swing, 0, 0.5) : 0;
+}
+export const GENRE_SWING = { lofi: 0.14, trap: 0.05, pop: 0.02, cinematic: 0 };
+
+// Seeded pentatonic melody over the chord progression — the topline layer
+// that makes a procedural beat feel like a song instead of a loop.
+const PENTA = [0, 2, 4, 7, 9];
+export function generateMelody({ seed = 1, mood = "chill", key = "C", bars = 4 } = {}) {
+  const rand = seededRandom(`${seed}-melody`);
+  const root = 48 + (KEY_OFFSETS[key] ?? 0) + 24;
+  const minor = mood === "sad" || mood === "cinematic";
+  const scale = minor ? [0, 3, 5, 7, 10] : PENTA;
+  const prog = PROGRESSIONS[mood] ?? PROGRESSIONS.chill;
+  const notes = [];
+  let degree = 2;
+  for (let bar = 0; bar < bars; bar++) {
+    const chordDegree = prog[bar % prog.length];
+    for (let s = 0; s < 16; s += 2) {
+      if (rand() < 0.38) continue; // rests breathe
+      degree = clamp(degree + Math.floor(rand() * 5) - 2, 0, scale.length * 2 - 1);
+      const note = root + chordDegree + scale[degree % scale.length] + 12 * Math.floor(degree / scale.length);
+      notes.push({ step: bar * 16 + s, note, len: rand() > 0.7 ? 4 : 2, velocity: 0.55 + rand() * 0.45 });
+    }
+  }
+  return notes;
+}
+
+// Arrangement dynamics: intro/verse/chorus energy per bar (0..1).
+export function arrangementEnergy(bar, bars = 4) {
+  if (bars <= 2) return 1;
+  if (bar === 0) return 0.55;
+  if (bar === bars - 1) return 0.8;
+  return bar >= Math.ceil(bars / 2) ? 1 : 0.78;
+}
+
+export function removeDcOffset(samples) {
+  const out = Float32Array.from(samples);
+  if (!out.length) return out;
+  let mean = 0; for (const v of out) mean += v; mean /= out.length;
+  for (let i = 0; i < out.length; i++) out[i] -= mean;
+  return out;
+}
+
+// One-pole high-pass: clears rumble/mic handling noise below ~70 Hz.
+export function highpass(samples, sampleRate = 44100, cutoffHz = 70) {
+  const out = new Float32Array(samples.length);
+  const rc = 1 / (2 * Math.PI * cutoffHz);
+  const alpha = rc / (rc + 1 / sampleRate);
+  let prevIn = 0, prevOut = 0;
+  for (let i = 0; i < samples.length; i++) {
+    prevOut = alpha * (prevOut + samples[i] - prevIn);
+    prevIn = samples[i]; out[i] = prevOut;
+  }
+  return out;
+}
+
+// Mid/side widening for a bigger stereo image (amount 0..1).
+export function stereoWiden(left, right, amount = 0.25) {
+  const a = clamp(amount, 0, 1);
+  const L = new Float32Array(left.length), R = new Float32Array(right.length);
+  for (let i = 0; i < left.length; i++) {
+    const mid = (left[i] + right[i]) / 2, side = (left[i] - right[i]) / 2;
+    L[i] = mid + side * (1 + a); R[i] = mid - side * (1 + a);
+  }
+  return [L, R];
+}
+
+// Lookahead-style peak limiter: gain rides down before peaks, never clips.
+export function peakLimit(samples, ceiling = 0.95, lookahead = 128) {
+  const out = Float32Array.from(samples);
+  let gain = 1;
+  for (let i = 0; i < out.length; i++) {
+    let peak = 0;
+    for (let j = i; j < Math.min(out.length, i + lookahead); j += 8) peak = Math.max(peak, Math.abs(out[j]));
+    const target = peak > ceiling ? ceiling / peak : 1;
+    gain += (target - gain) * (target < gain ? 0.5 : 0.002); // fast attack, slow release
+    out[i] = clamp(out[i] * gain, -ceiling, ceiling);
+  }
+  return out;
+}
+
+export const MASTER_PRESETS = {
+  streaming: { targetDb: -14, ceiling: 0.95, widen: 0.2, label: "Streaming (-14 dB)" },
+  podcast:   { targetDb: -16, ceiling: 0.95, widen: 0.05, label: "Podcast / voice (-16 dB)" },
+  loud:      { targetDb: -11, ceiling: 0.97, widen: 0.3, label: "Loud / social (-11 dB)" },
+};
+
+// Full mastering chain on stereo channels: clean -> widen -> loudness -> limit -> fades.
+export function masterStereo(channels, { preset = "streaming", sampleRate = 44100 } = {}) {
+  const p = MASTER_PRESETS[preset] ?? MASTER_PRESETS.streaming;
+  let [l, r] = channels.map((c) => highpass(removeDcOffset(c), sampleRate));
+  [l, r] = stereoWiden(l, r, p.widen);
+  return [l, r].map((c) => applyFades(peakLimit(loudnessNormalize(c, p.targetDb, p.ceiling), p.ceiling), sampleRate));
+}
+
+export function analyzeLoudness(samples) {
+  const rms = rmsLevel(samples);
+  let peak = 0; for (const v of samples) peak = Math.max(peak, Math.abs(v));
+  const db = (x) => (x > 0 ? Math.round(20 * Math.log10(x) * 10) / 10 : -Infinity);
+  return { rmsDb: db(rms), peakDb: db(peak), crestDb: peak > 0 && rms > 0 ? Math.round((db(peak) - db(rms)) * 10) / 10 : 0 };
+}
+
 // ---------------- Browser UI ----------------
 if (typeof document !== "undefined") {
   const $ = (id) => document.getElementById(id);
@@ -362,7 +518,7 @@ if (typeof document !== "undefined") {
   $("stopBtn")?.addEventListener("click", () => { stopPreview(); setPet("idle", "Preview stopped."); });
 
   $("previewBtn").addEventListener("click", () => {
-    const raw = applyPronunciation($("script").value, parsePronunciation($("pron").value));
+    const raw = applyPronunciation($("script").value, mergePronunciation(parsePronunciation($("pron").value)));
     const text = normalizeTextForSpeech(raw);
     if (!text.trim()) return;
     stopPreview();
@@ -421,11 +577,13 @@ if (typeof document !== "undefined") {
 
   // BYO AI TTS
   $("aiSpeak").addEventListener("click", async () => {
-    const base = $("aiBase").value.trim().replace(/\/$/, "");
+    const check = validateTtsEndpoint($("aiBase").value);
     const key = $("aiKey").value.trim();
-    if (!base || !key) { $("voiceStatus").textContent = "Add your AI base URL + API key in Settings first."; return; }
+    if (!check.ok) { $("voiceStatus").textContent = check.error; return; }
+    if (!key) { $("voiceStatus").textContent = "Add your API key in Settings first."; return; }
+    const base = check.url;
     setPet("generating", "Asking your AI for studio voice…");
-    const text = normalizeTextForSpeech(applyPronunciation($("script").value, parsePronunciation($("pron").value)));
+    const text = normalizeTextForSpeech(applyPronunciation($("script").value, mergePronunciation(parsePronunciation($("pron").value))));
     const chunks = chunkForTts(text);
     const fetchChunk = async (chunk) => {
       for (let attempt = 0; attempt < 2; attempt++) {
@@ -471,18 +629,19 @@ if (typeof document !== "undefined") {
   $("petName").addEventListener("input", (e) => { $("petNameLabel").textContent = e.target.value || "Forge"; });
 
   // Beat scheduling (works for live + offline contexts)
-  function scheduleBeat(ctx, dest, pattern, startAt) {
-    const spb = 60 / pattern.bpm / 4; // seconds per 16th step
+  function scheduleBeat(ctx, dest, pattern, startAt, opts = {}) {
+    const spb = 60 / pattern.bpm / 4; const swing = opts.swing ?? GENRE_SWING[pattern.genre] ?? 0; const at = (step) => startAt + step * spb + swingDelaySec(step, pattern.bpm, swing);
     const noise = (() => { const b = ctx.createBuffer(1, ctx.sampleRate * 0.2, ctx.sampleRate); const d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; })();
     const kick = (t) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12); g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18); o.connect(g).connect(dest); o.start(t); o.stop(t + 0.2); };
     const snare = (t) => { const s = ctx.createBufferSource(); s.buffer = noise; const g = ctx.createGain(); g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12); s.connect(g).connect(dest); s.start(t); s.stop(t + 0.15); };
     const hat = (t) => { const s = ctx.createBufferSource(); s.buffer = noise; const f = ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 7000; const g = ctx.createGain(); g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05); s.connect(f).connect(g).connect(dest); s.start(t); s.stop(t + 0.06); };
     const tone = (t, midi, dur, vol, type = "sine") => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = noteToFreq(midi); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur); o.connect(g).connect(dest); o.start(t); o.stop(t + dur + 0.05); };
-    for (const s of pattern.drums.kick) kick(startAt + s * spb);
-    for (const s of pattern.drums.snare) snare(startAt + s * spb);
-    for (const s of pattern.drums.hat) hat(startAt + s * spb);
-    for (const b of pattern.bass) tone(startAt + b.step * spb, b.note, spb * 3, 0.35, "triangle");
-    for (const c of pattern.chords) for (const n of c.notes) tone(startAt + c.step * spb, n, spb * 14, 0.07, "sine");
+    for (const s of pattern.drums.kick) kick(at(s));
+    for (const s of pattern.drums.snare) snare(at(s));
+    for (const s of pattern.drums.hat) hat(at(s));
+    for (const b of pattern.bass) tone(at(b.step), b.note, spb * 3, 0.35 * arrangementEnergy(Math.floor(b.step / 16), pattern.bars), "triangle");
+    for (const c of pattern.chords) for (const n of c.notes) tone(at(c.step), n, spb * 14, 0.07, "sine");
+    if (opts.melody !== false) for (const m of generateMelody(pattern)) tone(at(m.step), m.note, spb * m.len, 0.11 * m.velocity * arrangementEnergy(Math.floor(m.step / 16), pattern.bars), "triangle");
     return pattern.totalSteps * spb;
   }
 
@@ -531,7 +690,7 @@ if (typeof document !== "undefined") {
     const rendered = await off.startRendering();
     const chans = [rendered.getChannelData(0), rendered.getChannelData(1)];
     // Mastering chain: loudness normalize -> soft limiting -> fades.
-    const mastered = chans.map((c) => applyFades(softClip(loudnessNormalize(c, -16, 0.95)), 44100));
+    const mastered = masterStereo(chans, { preset: $("masterPreset")?.value ?? "streaming" });
     return encodeWav(mastered, 44100);
   }
 

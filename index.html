@@ -63,7 +63,7 @@
       <label>Seed <input id="beatSeed" value="forge-1"></label>
     </div>
     <button id="playBeat" class="btn">▶ Play beat</button>
-    <p class="status">Procedural drums + bass + chords, generated from your mood, genre, BPM, key and seed — same seed, same beat.</p>
+    <p class="status">Procedural drums + bass + chords + seeded melody topline with genre swing and arrangement dynamics, generated from your mood, genre, BPM, key and seed — same seed, same beat.</p>
   </section>
 
   <section class="panel glass" id="mix">
@@ -74,6 +74,7 @@
       <label>Beat gain <input id="beatGain" type="range" min="0" max="1.5" step="0.01" value="0.7"></label>
       <label>Beat pan <input id="beatPan" type="range" min="-1" max="1" step="0.01" value="0"></label>
       <label>Reverb <input id="reverb" type="range" min="0" max="0.8" step="0.01" value="0.15"></label>
+      <label>Master preset <select id="masterPreset"><option value="streaming" selected>Streaming (-14 dB)</option><option value="podcast">Podcast / voice (-16 dB)</option><option value="loud">Loud / social (-11 dB)</option></select></label>
     </div>
     <label>Export name <input id="exportName" value="my-song"></label>
     <div class="row">
