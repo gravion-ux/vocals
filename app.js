@@ -588,8 +588,49 @@ export function validateSingingEndpoint(raw) {
   const check = validateTtsEndpoint(raw);
   if (!check.ok) return check;
   const u = check.url.toLowerCase();
-  const kind = u.includes("diffsinger") ? "diffsinger" : u.includes("openutau") || u.includes("utau") ? "openutau" : "openai-compatible";
+  const kind = u.includes("gravion") ? "gravion" : u.includes("diffsinger") ? "diffsinger" : u.includes("openutau") || u.includes("utau") ? "openutau" : "openai-compatible";
   return { ...check, kind };
+}
+
+// ---------------- Gravion AI music bridge ----------------
+
+// Gravion AI ships a music module (model: gravion-audio) that classifies
+// music requests and plans briefs/arrangements. Vocals connects to it by
+// building requests in exactly the brief shape that module parses
+// (Kind / Duration / Mood / Request), carrying the expanded song
+// structure and singing plan alongside for the render side.
+export const GRAVION_MUSIC_MODEL = { id: "gravion-audio", module: "music" };
+
+export function buildGravionMusicRequest({ prompt = "", lyrics = "", bpm = 95, key = "D", mood = "cinematic", genre = "cinematic", seed = "vocals", instrumental = false } = {}) {
+  const structure = expandSongStructure(parseLyricsSections(lyrics));
+  const totalBars = structure.reduce((a, s) => a + s.bars, 0) || 4;
+  const durationSec = Math.round(totalBars * 4 * 60 / clamp(bpm, 40, 220));
+  const kind = instrumental ? "score" : "track";
+  const request = String(prompt).trim() || (instrumental ? "Instrumental track, no vocals" : "Full song with vocals");
+  return {
+    model: GRAVION_MUSIC_MODEL.id,
+    module: GRAVION_MUSIC_MODEL.module,
+    kind, bpm, key, mood, genre, seed, instrumental: Boolean(instrumental),
+    durationSec,
+    brief: `# Music brief\nKind: ${kind}\nDuration: ${durationSec} seconds\nMood: ${mood}\nRequest: ${request}`,
+    structure,
+    singingPlan: instrumental ? [] : buildSingingPlan(lyrics, { bpm, key, mood, seed }),
+    melody: generateMelody({ seed, mood, key, bars: Math.min(totalBars, 16) }),
+  };
+}
+
+// Parse a Gravion music brief/plan response back into fields.
+export function parseGravionMusicResponse(text) {
+  const t = String(text ?? "");
+  const field = (name) => t.match(new RegExp(`^${name}:\\s*(.+)$`, "mi"))?.[1]?.trim() ?? null;
+  const dur = field("Duration")?.match(/(\d+)\s*seconds/);
+  return {
+    kind: field("Kind"),
+    durationSec: dur ? Number(dur[1]) : null,
+    mood: field("Mood"),
+    request: field("Request"),
+    plan: t.match(/^(?:Track|Jingle|Score) plan:.*$/mi)?.[0] ?? null,
+  };
 }
 
 // Drum-fill steps at section transitions (last bar of a phrase).

@@ -64,3 +64,33 @@ test("drum fills land on the last bar only", () => {
   const p = generateBeatPattern({ seed: 7, genre: "pop", bars: 4 });
   assert.deepEqual(p.fills, [60, 61, 62, 63]);
 });
+
+import { buildGravionMusicRequest, parseGravionMusicResponse, GRAVION_MUSIC_MODEL } from "../app.js";
+
+test("gravion music request carries brief, structure and singing plan", () => {
+  const req = buildGravionMusicRequest({ prompt: "motivational anthem", lyrics: LYRICS, bpm: 95, key: "D", mood: "cinematic" });
+  assert.equal(req.model, GRAVION_MUSIC_MODEL.id);
+  assert.equal(req.module, "music");
+  assert.equal(req.kind, "track");
+  assert.match(req.brief, /Kind: track/);
+  assert.match(req.brief, /Duration: 101 seconds/);
+  assert.equal(req.structure.length, 7);
+  assert.equal(req.singingPlan.length, 4);
+  assert.ok(req.melody.length > 0);
+});
+
+test("gravion instrumental request is a score with no singing plan", () => {
+  const req = buildGravionMusicRequest({ lyrics: LYRICS, instrumental: true });
+  assert.equal(req.kind, "score");
+  assert.deepEqual(req.singingPlan, []);
+});
+
+test("gravion brief response parses back into fields", () => {
+  const req = buildGravionMusicRequest({ prompt: "anthem", lyrics: LYRICS, bpm: 95 });
+  const parsed = parseGravionMusicResponse(req.brief);
+  assert.equal(parsed.kind, "track");
+  assert.equal(parsed.durationSec, req.durationSec);
+  assert.equal(parsed.request, "anthem");
+  assert.match(parseGravionMusicResponse("Track plan: steady, 90 seconds.").plan, /Track plan/);
+  assert.equal(validateSingingEndpoint("http://localhost:8000/gravion/music").kind, "gravion");
+});
