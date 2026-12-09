@@ -42,8 +42,18 @@
       <label>Rate <input id="rate" type="range" min="0.5" max="1.8" step="0.05" value="1"></label>
       <label>Emotion <select id="emotion"><option value="narrator" selected>Narrator</option><option value="happy">Happy</option><option value="sad">Sad</option><option value="calm">Calm</option><option value="energetic">Energetic</option><option value="dramatic">Dramatic</option></select></label>
     </div>
+    <h3>Humanize — de-robotize (v1.9.0)</h3>
+    <p class="status">One slider bundles prosody contour (pitch declination, phrase-final lengthening, stress emphasis, micro timing jitter), delayed-onset vibrato, vowel formant shaping and a breath layer between phrases. It improves the naturalness of a synth/TTS-fed or recorded voice — it is not a true singing model and won't turn browser TTS into a real human voice. Moving Humanize sets the sub-controls; tweak them after to decouple.</p>
+    <div class="row">
+      <label>Humanize <input id="humanize" type="range" min="0" max="100" step="1" value="55"> <span id="humanizeVal">55%</span></label>
+      <label>Vibrato depth (cents) <input id="hvVibratoDepth" type="range" min="0" max="60" step="1" value="21"></label>
+      <label>Breath level <input id="hvBreath" type="range" min="0" max="80" step="1" value="28"></label>
+      <label>Formant vowel <select id="hvVowel"><option value="neutral">Neutral</option><option value="a">a — open</option><option value="e">e — mid front</option><option value="i">i — close front</option><option value="o">o — mid back</option><option value="u">u — close back</option><option value="warm" selected>Warm narrator</option><option value="bright">Bright presence</option></select></label>
+      <label>Formant amount <input id="hvFormant" type="range" min="0" max="100" step="1" value="47"></label>
+    </div>
     <div class="row">
       <button id="previewBtn" class="btn">▶ Preview (local TTS)</button>
+      <button id="humanVoiceBtn" class="btn ghost">▶ Play humanized voice</button>
       <button id="stopBtn" class="btn ghost">■ Stop</button>
       <button id="recordBtn" class="btn ghost">● Record voice</button>
       <label class="btn ghost file">Upload voice sample <input id="voiceFile" type="file" accept="audio/*" hidden></label>

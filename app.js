@@ -1,4 +1,8 @@
 // Vocals — pure logic (exported for tests) + browser UI (guarded).
+import {
+  humanizeSettings, planHumanDelivery, splitPhrases, breathTimesForBuffer,
+  createFormantChain, createVibratoDelay, scheduleBreath,
+} from "./humanvoice.js";
 
 export function hashSeed(str) {
   let h = 2166136261;
@@ -752,6 +756,45 @@ if (typeof document !== "undefined") {
   }
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 
+  // Humanize (de-robotize) controls: the master slider bundles prosody,
+  // vibrato, formant and breath settings; sub-controls can then decouple.
+  function humanizeAmount() { return Number($("humanize")?.value ?? 55) / 100; }
+  function syncHumanizeControls() {
+    const s = humanizeSettings(humanizeAmount());
+    if ($("humanizeVal")) $("humanizeVal").textContent = `${Math.round(s.amount * 100)}%`;
+    if ($("hvVibratoDepth")) $("hvVibratoDepth").value = Math.round(s.vibrato.depthCents);
+    if ($("hvBreath")) $("hvBreath").value = Math.round(s.breath.level * 100);
+    if ($("hvFormant")) $("hvFormant").value = Math.round(s.formantAmount * 100);
+  }
+  $("humanize")?.addEventListener("input", syncHumanizeControls);
+  syncHumanizeControls();
+  // Effective settings: bundle from the slider, overridden by sub-controls.
+  function effectiveHumanSettings() {
+    const s = humanizeSettings(humanizeAmount());
+    return {
+      ...s,
+      vibrato: { ...s.vibrato, depthCents: Number($("hvVibratoDepth")?.value ?? s.vibrato.depthCents) },
+      formantAmount: Number($("hvFormant")?.value ?? s.formantAmount * 100) / 100,
+      vowel: $("hvVowel")?.value ?? "warm",
+      breathLevel: Number($("hvBreath")?.value ?? s.breath.level * 100) / 100,
+    };
+  }
+  // Route a voice source through vibrato delay -> formant filters -> dest.
+  function connectHumanizedVoice(ctx, src, dest, startAt) {
+    const s = effectiveHumanSettings();
+    const formantIn = createFormantChain(ctx, dest, { vowel: s.vowel, amount: s.formantAmount });
+    const vibratoIn = createVibratoDelay(ctx, formantIn, { ...s.vibrato, startAt });
+    src.connect(vibratoIn);
+    return s;
+  }
+  function scheduleBufferBreaths(ctx, dest, startAt, durationSec) {
+    const s = effectiveHumanSettings();
+    const phrases = splitPhrases(normalizeTextForSpeech($("script").value));
+    for (const b of breathTimesForBuffer(phrases, durationSec, { settings: s, level: s.breathLevel })) {
+      scheduleBreath(ctx, dest, startAt + b.startSec, b);
+    }
+  }
+
   let previewTimer = null;
   function stopPreview() {
     speechSynthesis.cancel();
@@ -770,15 +813,25 @@ if (typeof document !== "undefined") {
     if (lang === "hi" && (!v || !v.lang.toLowerCase().startsWith("hi"))) {
       v = voices.find((x) => x.lang.toLowerCase().startsWith("hi")) || v;
     }
-    const plan = buildProsodyPlan(text, {
-      emotion: $("emotion")?.value ?? "narrator",
-      basePitch: Number($("pitch").value), baseRate: Number($("rate").value),
+    const preset = EMOTIONS[$("emotion")?.value] ?? EMOTIONS.narrator;
+    const hs = effectiveHumanSettings();
+    const plan = planHumanDelivery(text, {
+      humanize: hs.amount, breathLevel: hs.breathLevel,
+      basePitch: Number($("pitch").value) * preset.pitch,
+      baseRate: Number($("rate").value) * preset.rate,
     });
     setPet("listening", `Preview playing (${lang === "hi" ? "Hindi" : "English"}, ~${estimateSpeechSeconds(text, Number($("rate").value))}s)…`);
     let i = 0;
     const speakNext = () => {
       if (i >= plan.length) { setPet("done", "Preview done!"); return; }
       const seg = plan[i++];
+      if (seg.breathBefore) { // audible inhale between phrases, then speak
+        const ctx = audioCtx();
+        scheduleBreath(ctx, ctx.destination, ctx.currentTime + 0.02, seg.breathBefore);
+        previewTimer = setTimeout(speakNext, seg.breathBefore.durationSec * 1000);
+        plan.splice(i, 0, { ...seg, breathBefore: null });
+        return;
+      }
       const u = new SpeechSynthesisUtterance(seg.text);
       if (v) u.voice = v;
       u.lang = lang === "hi" ? "hi-IN" : "en-US";
@@ -815,6 +868,22 @@ if (typeof document !== "undefined") {
     state.voiceBuffer = await audioCtx().decodeAudioData(await f.arrayBuffer());
     $("voiceStatus").textContent = `Uploaded voice loaded (${state.voiceBuffer.duration.toFixed(1)}s).`;
     setPet("done", "Voice sample ready!");
+  });
+
+  // Play the loaded (recorded/uploaded/AI) voice through the humanize
+  // chain: vibrato delay + formant shaping + breath layer.
+  $("humanVoiceBtn")?.addEventListener("click", () => {
+    if (!state.voiceBuffer) {
+      $("voiceStatus").textContent = "Record, upload or generate a voice first — then Play humanized voice applies vibrato, formant shaping and breaths to it.";
+      return;
+    }
+    const ctx = audioCtx();
+    const src = ctx.createBufferSource(); src.buffer = state.voiceBuffer;
+    const startAt = ctx.currentTime + 0.05;
+    connectHumanizedVoice(ctx, src, ctx.destination, startAt);
+    scheduleBufferBreaths(ctx, ctx.destination, startAt, state.voiceBuffer.duration);
+    src.start(startAt);
+    setPet("listening", `Humanized voice playing (humanize ${Math.round(humanizeAmount() * 100)}%)…`);
   });
 
   // BYO AI TTS
@@ -928,7 +997,10 @@ if (typeof document !== "undefined") {
     scheduleBeat(off, mk(Number($("beatGain").value), Number($("beatPan").value), 0), pattern, 0.05);
     if (state.voiceBuffer) {
       const src = off.createBufferSource(); src.buffer = state.voiceBuffer;
-      src.connect(mk(Number($("voiceGain").value), Number($("voicePan").value), Number($("reverb").value)));
+      const voiceDest = mk(Number($("voiceGain").value), Number($("voicePan").value), Number($("reverb").value));
+      // Humanize chain is baked into the export: vibrato + formants + breaths.
+      connectHumanizedVoice(off, src, voiceDest, 0.05);
+      scheduleBufferBreaths(off, voiceDest, 0.05, state.voiceBuffer.duration);
       src.start(0.05);
     }
     const rendered = await off.startRendering();
