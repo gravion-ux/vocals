@@ -96,11 +96,48 @@
     </div>
   </section>
 
+
+  <section class="panel glass" id="studio">
+    <h2>🎛️ Studio — Channel Rack · Piano Roll · Playlist · Mixer · FX</h2>
+    <div class="row">
+      <label>BPM <input id="stBpm" type="number" min="40" max="220" value="95"></label>
+      <label>Swing <input id="stSwing" type="range" min="0" max="0.5" step="0.01" value="0.08"></label>
+      <label>Key <select id="stKey"><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>A</option><option>B</option></select></label>
+      <label>Master <input id="stMaster" type="range" min="0" max="1.2" step="0.01" value="0.9"></label>
+    </div>
+    <div class="row">
+      <button id="stPlay" class="btn">▶ Play arrangement</button>
+      <button id="stExportWav" class="btn accent">⬇ Export arrangement WAV</button>
+      <button id="stExportJson" class="btn ghost">Export project JSON</button>
+      <label class="btn ghost file">Import project <input id="stImportJson" type="file" accept="application/json" hidden></label>
+      <button id="stClear" class="btn ghost">New project</button>
+    </div>
+    <h3>Channel Rack (step sequencer)</h3><div id="rack" class="rack"></div>
+    <h3 id="rollTitle">Piano Roll</h3><div id="pianoRoll" class="roll"></div>
+    <p class="status">Piano roll notes snap to the selected key (natural minor). Computer keyboard A–L plays notes.</p>
+    <h3>Playlist / Arrangement (8 bars)</h3><div id="playlist" class="rack"></div>
+    <h3>Mixer</h3><div id="mixer" class="mixer"></div>
+    <h3>Master FX</h3>
+    <div class="row">
+      <label>Reverb <input id="fxReverb" type="range" min="0" max="0.8" step="0.01"></label>
+      <label>Delay <input id="fxDelay" type="range" min="0" max="0.8" step="0.01"></label>
+      <label>EQ Low <input id="fxEqLow" type="range" min="-1" max="1" step="0.01"></label>
+      <label>EQ High <input id="fxEqHigh" type="range" min="-1" max="1" step="0.01"></label>
+      <label>Compressor <input id="fxComp" type="range" min="0" max="1" step="0.01"></label>
+      <label>Distortion <input id="fxDist" type="range" min="0" max="1" step="0.01"></label>
+      <label>Chorus <input id="fxChorus" type="range" min="0" max="1" step="0.01"></label>
+    </div>
+    <h3>Automation — master volume (click lane to add point)</h3>
+    <div id="automation" class="automation"></div>
+    <p id="studioStatus" class="status">Project auto-saves in your browser. Oscillator + noise instruments, WebAudio FX chain.</p>
+  </section>
+
   <section class="panel glass credits">
     <h2>Credits</h2>
     <p>Created by <strong>Priyanshu Kumar Thakur (Gravion)</strong>. Pet companion “Forge” keeps you company while you create. Built with WebAudio, MediaRecorder and the Web Speech API — no accounts, no uploads in local mode.</p>
   </section>
 </main>
 <script type="module" src="app.js"></script>
+<script type="module" src="studio.js"></script>
 </body>
 </html>
