@@ -640,6 +640,64 @@ export function drumFillSteps(bar, bars = 4) {
   return [base + 12, base + 13, base + 14, base + 15];
 }
 
+// ---------------- Production layer (v1.5.0) ----------------
+// Section-by-section arrangement: which layers play and how hard.
+// Energy 0..1 drives drum density, bass weight and pad brightness in renders.
+export const SECTION_LAYERS = {
+  intro:       { energy: 0.25, layers: ["piano", "strings"] },
+  verse:       { energy: 0.5,  layers: ["piano", "strings", "tabla", "bass", "hats"] },
+  "pre-chorus":{ energy: 0.7,  layers: ["piano", "strings", "tabla", "bass", "drums", "riser"] },
+  chorus:      { energy: 1.0,  layers: ["piano", "strings", "tabla", "dhol", "bass", "drums", "lead", "harmony"] },
+  bridge:      { energy: 0.4,  layers: ["piano", "strings", "lead"] },
+  "final-chorus": { energy: 1.0, layers: ["piano", "strings", "tabla", "dhol", "bass", "drums", "lead", "harmony", "octave-lead"] },
+  outro:       { energy: 0.2,  layers: ["piano", "strings"] },
+};
+export function sectionArrangement(section = "verse") {
+  const key = String(section).toLowerCase().trim().replace(/\s+/g, "-");
+  const found = SECTION_LAYERS[key] ?? SECTION_LAYERS.verse;
+  return { section: key, energy: found.energy, layers: [...found.layers] };
+}
+
+// Sidechain ducking: gain multiplier for bass/pad at time t after a kick hit.
+// Fast attack dip, exponential release — keeps 808 and kick from masking.
+export function sidechainDuckGain(secondsSinceKick, { depth = 0.45, releaseSec = 0.22 } = {}) {
+  if (secondsSinceKick < 0) return 1;
+  const d = clamp(depth, 0, 0.9);
+  return 1 - d * Math.exp(-secondsSinceKick / Math.max(0.01, releaseSec));
+}
+
+// Vocal chain settings per section: doubles, harmony, reverb/delay sends.
+// Chorus gets wide doubles + harmony stack; verse stays close and dry-ish.
+export function vocalChainSettings(section = "verse") {
+  const key = String(section).toLowerCase().trim().replace(/\s+/g, "-");
+  if (key.includes("chorus")) return { doubles: 2, detuneCents: 9, harmony: [3, 7], reverbSend: 0.32, delaySend: 0.18, presenceDb: 3 };
+  if (key === "pre-chorus") return { doubles: 1, detuneCents: 6, harmony: [7], reverbSend: 0.24, delaySend: 0.1, presenceDb: 2 };
+  return { doubles: 1, detuneCents: 5, harmony: [], reverbSend: 0.16, delaySend: 0.06, presenceDb: 1.5 };
+}
+
+// Harmony note for a melody note in a minor key: scale-aware third/fifth above.
+export function harmonyNote(midi, interval = 3) {
+  // Natural minor scale degrees (semitone offsets from tonic D=2 mod 12 handled by caller key).
+  const scale = [0, 2, 3, 5, 7, 8, 10];
+  const pc = ((midi % 12) + 12) % 12;
+  // Find nearest scale degree relative to D minor tonic (pc 2).
+  const rel = (pc - 2 + 12) % 12;
+  let deg = scale.indexOf(rel);
+  if (deg < 0) deg = scale.reduce((best, s, i) => Math.abs(s - rel) < Math.abs(scale[best] - rel) ? i : best, 0);
+  const steps = interval === 7 ? 4 : 2; // fifth = 4 scale steps, third = 2
+  const targetDeg = deg + steps;
+  const octave = Math.floor(targetDeg / 7);
+  return midi - rel + scale[targetDeg % 7] + octave * 12 + (rel > scale[deg] ? 0 : 0);
+}
+
+// Glue compression: soft-knee gain reduction curve (dB in -> dB out).
+export function glueCompressDb(inputDb, { thresholdDb = -14, ratio = 3, kneeDb = 6 } = {}) {
+  if (inputDb <= thresholdDb - kneeDb / 2) return inputDb;
+  if (inputDb >= thresholdDb + kneeDb / 2) return thresholdDb + (inputDb - thresholdDb) / ratio;
+  const x = inputDb - thresholdDb + kneeDb / 2;
+  return inputDb - (1 - 1 / ratio) * (x * x) / (2 * kneeDb);
+}
+
 // ---------------- Browser UI ----------------
 if (typeof document !== "undefined") {
   const $ = (id) => document.getElementById(id);
