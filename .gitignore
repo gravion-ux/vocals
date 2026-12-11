@@ -1,0 +1,11 @@
+node_modules/
+diffsinger/venv/
+diffsinger/checkpoints/
+diffsinger/code/
+diffsinger/code-v17/
+diffsinger/downloads/
+diffsinger/openutau-chiaki/
+diffsinger/chiaki-test/
+diffsinger/*.log
+*.log
+.DS_Store

@@ -56,11 +56,15 @@ test("singing run: gate still refuses scraped, unknown and adult data", () => {
   assert.deepEqual(buildManifest([]).counts, { train: 0, val: 0, test: 0, rejected: 0 });
 });
 
-test("singing run: endpoint evaluation exists and names no connected endpoint", () => {
+test("singing run: endpoint evaluation exists; a free endpoint is now connected", () => {
   const text = readFileSync(DIR + "endpoints-2026-12-11.md", "utf8");
-  assert.match(text, /no real singing endpoint is connected/i);
   assert.match(text, /ACE Studio/);
   assert.match(text, /DiffSinger/);
   assert.match(text, /OpenUTAU/);
   assert.match(text, /ElevenLabs/);
+  // Superseded 2026-12-11 by the free-route run: Chiaki CLI connected.
+  const connected = readFileSync(DIR + "SINGING-ENDPOINT-2026-12-11.md", "utf8");
+  assert.match(connected, /a real\s+singing endpoint IS connected/i);
+  assert.match(connected, /OpenUTAU-Chiaki CLI/);
+  assert.match(connected, /NOT a true singing model of the user's voice/i);
 });
