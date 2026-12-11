@@ -1,0 +1,270 @@
+{
+  "accepted": [
+    {
+      "id": "caruso-faust-omerveille",
+      "source": "wikimedia-commons",
+      "license": "public-domain",
+      "licenseVerified": true,
+      "hash": "eb9df8639636ef0fb8266f5548b98158ef1b54877bf0aabbb58e3b05abaaf890",
+      "kind": "sung-audio",
+      "note": "Gounod Faust 'O merveille', Caruso & Journet, PD (Commons LicenseShortName)",
+      "split": "train"
+    },
+    {
+      "id": "caruso-handel-ombramaifu",
+      "source": "wikimedia-commons",
+      "license": "public-domain",
+      "licenseVerified": true,
+      "hash": "31387e548341ecd1b452afadc26d6a8d2efe9a7a0b171db921272cc46f439c63",
+      "kind": "sung-audio",
+      "note": "Handel 'Ombra mai fu', Caruso, PD (Commons LicenseShortName)",
+      "split": "train"
+    },
+    {
+      "id": "caruso-melba-osoavefanciulla",
+      "source": "wikimedia-commons",
+      "license": "public-domain",
+      "licenseVerified": true,
+      "hash": "b666bd0f91005d5e89243d31d56ec095dfe952fb22583e36a8761339328c2a11",
+      "kind": "sung-audio",
+      "note": "Puccini 'O soave fanciulla', Caruso & Melba, PD (Commons LicenseShortName)",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-c-scale-up",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-c-scale-up",
+      "kind": "sung-synthetic",
+      "note": "C scale-up, vibrato 5.5 Hz +/-30 cents, 4.8s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-c-scale-down",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-c-scale-down",
+      "kind": "sung-synthetic",
+      "note": "C scale-down, vibrato 5.5 Hz +/-30 cents, 4.8s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-c-arpeggio",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-c-arpeggio",
+      "kind": "sung-synthetic",
+      "note": "C arpeggio, vibrato 5.5 Hz +/-30 cents, 4.6s",
+      "split": "val"
+    },
+    {
+      "id": "syn-sing-c-melody",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-c-melody",
+      "kind": "sung-synthetic",
+      "note": "C melody, vibrato 5.5 Hz +/-30 cents, 4.8s",
+      "split": "test"
+    },
+    {
+      "id": "syn-sing-c-hold",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-c-hold",
+      "kind": "sung-synthetic",
+      "note": "C held-notes, vibrato 5.5 Hz +/-30 cents, 4.4s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-c-step",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-c-step",
+      "kind": "sung-synthetic",
+      "note": "C stepwise, vibrato 5.5 Hz +/-30 cents, 4s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-g-scale-up",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-g-scale-up",
+      "kind": "sung-synthetic",
+      "note": "G scale-up, vibrato 5.5 Hz +/-30 cents, 4.8s",
+      "split": "val"
+    },
+    {
+      "id": "syn-sing-g-scale-down",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-g-scale-down",
+      "kind": "sung-synthetic",
+      "note": "G scale-down, vibrato 5.5 Hz +/-30 cents, 4.8s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-g-arpeggio",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-g-arpeggio",
+      "kind": "sung-synthetic",
+      "note": "G arpeggio, vibrato 5.5 Hz +/-30 cents, 4.6s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-g-melody",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-g-melody",
+      "kind": "sung-synthetic",
+      "note": "G melody, vibrato 5.5 Hz +/-30 cents, 4.8s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-g-hold",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-g-hold",
+      "kind": "sung-synthetic",
+      "note": "G held-notes, vibrato 5.5 Hz +/-30 cents, 4.4s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-g-step",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-g-step",
+      "kind": "sung-synthetic",
+      "note": "G stepwise, vibrato 5.5 Hz +/-30 cents, 4s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-d-scale-up",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-d-scale-up",
+      "kind": "sung-synthetic",
+      "note": "D scale-up, vibrato 5.5 Hz +/-30 cents, 4.8s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-d-scale-down",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-d-scale-down",
+      "kind": "sung-synthetic",
+      "note": "D scale-down, vibrato 5.5 Hz +/-30 cents, 4.8s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-d-arpeggio",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-d-arpeggio",
+      "kind": "sung-synthetic",
+      "note": "D arpeggio, vibrato 5.5 Hz +/-30 cents, 4.6s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-d-melody",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-d-melody",
+      "kind": "sung-synthetic",
+      "note": "D melody, vibrato 5.5 Hz +/-30 cents, 4.8s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-d-hold",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-d-hold",
+      "kind": "sung-synthetic",
+      "note": "D held-notes, vibrato 5.5 Hz +/-30 cents, 4.4s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-d-step",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-d-step",
+      "kind": "sung-synthetic",
+      "note": "D stepwise, vibrato 5.5 Hz +/-30 cents, 4s",
+      "split": "val"
+    },
+    {
+      "id": "syn-sing-am-scale-up",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-am-scale-up",
+      "kind": "sung-synthetic",
+      "note": "Am scale-up, vibrato 5.5 Hz +/-30 cents, 4.8s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-am-scale-down",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-am-scale-down",
+      "kind": "sung-synthetic",
+      "note": "Am scale-down, vibrato 5.5 Hz +/-30 cents, 4.8s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-am-arpeggio",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-am-arpeggio",
+      "kind": "sung-synthetic",
+      "note": "Am arpeggio, vibrato 5.5 Hz +/-30 cents, 4.6s",
+      "split": "test"
+    },
+    {
+      "id": "syn-sing-am-melody",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-am-melody",
+      "kind": "sung-synthetic",
+      "note": "Am melody, vibrato 5.5 Hz +/-30 cents, 4.8s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-am-hold",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-am-hold",
+      "kind": "sung-synthetic",
+      "note": "Am held-notes, vibrato 5.5 Hz +/-30 cents, 4.4s",
+      "split": "train"
+    },
+    {
+      "id": "syn-sing-am-step",
+      "source": "synthetic-self",
+      "license": "own",
+      "hash": "syn-syn-sing-am-step",
+      "kind": "sung-synthetic",
+      "note": "Am stepwise, vibrato 5.5 Hz +/-30 cents, 4s",
+      "split": "train"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "probe-scraped-youtube",
+      "reason": "blocked-source-or-license"
+    },
+    {
+      "id": "probe-unknown",
+      "reason": "blocked-source-or-license"
+    },
+    {
+      "id": "probe-adult",
+      "reason": "blocked-source-or-license"
+    }
+  ],
+  "counts": {
+    "train": 22,
+    "val": 3,
+    "test": 2,
+    "rejected": 3
+  }
+}

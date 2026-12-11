@@ -1,0 +1,391 @@
+{
+  "phrases": 24,
+  "notes_total": 164,
+  "mean_abs_cents": 10.55,
+  "median_abs_cents": 7.94,
+  "worst_abs_cents": 23.73,
+  "notes_within_10_cents": 99,
+  "notes_within_25_cents": 164,
+  "per_phrase": {
+    "syn-sing-c-scale-up": {
+      "key": "C",
+      "kind": "scale-up",
+      "notes": 8,
+      "mean_abs_cents": 14.16,
+      "worst_abs_cents": 23.7,
+      "errors_cents": [
+        4.4,
+        15.4,
+        -16.3,
+        -7.0,
+        -7.8,
+        17.4,
+        21.3,
+        -23.7
+      ]
+    },
+    "syn-sing-c-scale-down": {
+      "key": "C",
+      "kind": "scale-down",
+      "notes": 8,
+      "mean_abs_cents": 14.16,
+      "worst_abs_cents": 23.7,
+      "errors_cents": [
+        -23.7,
+        21.3,
+        17.4,
+        -7.8,
+        -7.0,
+        -16.3,
+        15.4,
+        4.4
+      ]
+    },
+    "syn-sing-c-arpeggio": {
+      "key": "C",
+      "kind": "arpeggio",
+      "notes": 6,
+      "mean_abs_cents": 4.68,
+      "worst_abs_cents": 7.8,
+      "errors_cents": [
+        4.4,
+        1.6,
+        -7.8,
+        4.9,
+        -7.8,
+        1.6
+      ]
+    },
+    "syn-sing-c-melody": {
+      "key": "C",
+      "kind": "melody",
+      "notes": 8,
+      "mean_abs_cents": 16.62,
+      "worst_abs_cents": 23.7,
+      "errors_cents": [
+        -7.8,
+        17.4,
+        21.3,
+        -23.7,
+        21.3,
+        17.4,
+        -7.8,
+        -16.3
+      ]
+    },
+    "syn-sing-c-hold": {
+      "key": "C",
+      "kind": "held-notes",
+      "notes": 3,
+      "mean_abs_cents": 10.73,
+      "worst_abs_cents": 17.4,
+      "errors_cents": [
+        -7.0,
+        -7.8,
+        17.4
+      ]
+    },
+    "syn-sing-c-step": {
+      "key": "C",
+      "kind": "stepwise",
+      "notes": 8,
+      "mean_abs_cents": 7.2,
+      "worst_abs_cents": 15.4,
+      "errors_cents": [
+        4.4,
+        15.4,
+        4.4,
+        1.6,
+        15.4,
+        -7.0,
+        1.6,
+        -7.8
+      ]
+    },
+    "syn-sing-g-scale-up": {
+      "key": "G",
+      "kind": "scale-up",
+      "notes": 8,
+      "mean_abs_cents": 9.19,
+      "worst_abs_cents": 16.3,
+      "errors_cents": [
+        -7.8,
+        -6.5,
+        -5.5,
+        4.4,
+        15.4,
+        -16.3,
+        9.8,
+        -7.8
+      ]
+    },
+    "syn-sing-g-scale-down": {
+      "key": "G",
+      "kind": "scale-down",
+      "notes": 8,
+      "mean_abs_cents": 9.19,
+      "worst_abs_cents": 16.3,
+      "errors_cents": [
+        -7.8,
+        9.8,
+        -16.3,
+        15.4,
+        4.4,
+        -5.5,
+        -6.5,
+        -7.8
+      ]
+    },
+    "syn-sing-g-arpeggio": {
+      "key": "G",
+      "kind": "arpeggio",
+      "notes": 6,
+      "mean_abs_cents": 9.15,
+      "worst_abs_cents": 15.4,
+      "errors_cents": [
+        2.9,
+        7.9,
+        15.4,
+        -7.8,
+        15.4,
+        -5.5
+      ]
+    },
+    "syn-sing-g-melody": {
+      "key": "G",
+      "kind": "melody",
+      "notes": 8,
+      "mean_abs_cents": 8.36,
+      "worst_abs_cents": 15.4,
+      "errors_cents": [
+        15.4,
+        1.6,
+        9.8,
+        -7.8,
+        9.8,
+        1.6,
+        15.4,
+        -5.5
+      ]
+    },
+    "syn-sing-g-hold": {
+      "key": "G",
+      "kind": "held-notes",
+      "notes": 3,
+      "mean_abs_cents": 12.03,
+      "worst_abs_cents": 16.3,
+      "errors_cents": [
+        4.4,
+        15.4,
+        -16.3
+      ]
+    },
+    "syn-sing-g-step": {
+      "key": "G",
+      "kind": "stepwise",
+      "notes": 8,
+      "mean_abs_cents": 6.55,
+      "worst_abs_cents": 15.4,
+      "errors_cents": [
+        2.9,
+        5.5,
+        2.9,
+        7.9,
+        5.5,
+        4.4,
+        7.9,
+        15.4
+      ]
+    },
+    "syn-sing-d-scale-up": {
+      "key": "D",
+      "kind": "scale-up",
+      "notes": 8,
+      "mean_abs_cents": 13.96,
+      "worst_abs_cents": 21.3,
+      "errors_cents": [
+        15.4,
+        -16.3,
+        9.8,
+        -7.8,
+        17.4,
+        21.3,
+        -8.3,
+        15.4
+      ]
+    },
+    "syn-sing-d-scale-down": {
+      "key": "D",
+      "kind": "scale-down",
+      "notes": 8,
+      "mean_abs_cents": 13.96,
+      "worst_abs_cents": 21.3,
+      "errors_cents": [
+        15.4,
+        -8.3,
+        21.3,
+        17.4,
+        -7.8,
+        9.8,
+        -16.3,
+        15.4
+      ]
+    },
+    "syn-sing-d-arpeggio": {
+      "key": "D",
+      "kind": "arpeggio",
+      "notes": 6,
+      "mean_abs_cents": 14.2,
+      "worst_abs_cents": 17.4,
+      "errors_cents": [
+        15.4,
+        9.8,
+        17.4,
+        15.4,
+        17.4,
+        9.8
+      ]
+    },
+    "syn-sing-d-melody": {
+      "key": "D",
+      "kind": "melody",
+      "notes": 8,
+      "mean_abs_cents": 14.9,
+      "worst_abs_cents": 21.3,
+      "errors_cents": [
+        17.4,
+        21.3,
+        -8.3,
+        15.4,
+        -8.3,
+        21.3,
+        17.4,
+        9.8
+      ]
+    },
+    "syn-sing-d-hold": {
+      "key": "D",
+      "kind": "held-notes",
+      "notes": 3,
+      "mean_abs_cents": 15.5,
+      "worst_abs_cents": 21.3,
+      "errors_cents": [
+        -7.8,
+        17.4,
+        21.3
+      ]
+    },
+    "syn-sing-d-step": {
+      "key": "D",
+      "kind": "stepwise",
+      "notes": 8,
+      "mean_abs_cents": 9.85,
+      "worst_abs_cents": 17.4,
+      "errors_cents": [
+        15.4,
+        1.6,
+        15.4,
+        9.8,
+        1.6,
+        -7.8,
+        9.8,
+        17.4
+      ]
+    },
+    "syn-sing-am-scale-up": {
+      "key": "Am",
+      "kind": "scale-up",
+      "notes": 8,
+      "mean_abs_cents": 10.04,
+      "worst_abs_cents": 17.4,
+      "errors_cents": [
+        -6.5,
+        -5.5,
+        4.4,
+        15.4,
+        -16.3,
+        -7.0,
+        -7.8,
+        17.4
+      ]
+    },
+    "syn-sing-am-scale-down": {
+      "key": "Am",
+      "kind": "scale-down",
+      "notes": 8,
+      "mean_abs_cents": 10.04,
+      "worst_abs_cents": 17.4,
+      "errors_cents": [
+        17.4,
+        -7.8,
+        -7.0,
+        -16.3,
+        15.4,
+        4.4,
+        -5.5,
+        -6.5
+      ]
+    },
+    "syn-sing-am-arpeggio": {
+      "key": "Am",
+      "kind": "arpeggio",
+      "notes": 6,
+      "mean_abs_cents": 5.82,
+      "worst_abs_cents": 17.4,
+      "errors_cents": [
+        5.5,
+        4.4,
+        1.6,
+        17.4,
+        1.6,
+        4.4
+      ]
+    },
+    "syn-sing-am-melody": {
+      "key": "Am",
+      "kind": "melody",
+      "notes": 8,
+      "mean_abs_cents": 6.82,
+      "worst_abs_cents": 17.4,
+      "errors_cents": [
+        1.6,
+        -7.0,
+        -7.8,
+        17.4,
+        -7.8,
+        -7.0,
+        1.6,
+        4.4
+      ]
+    },
+    "syn-sing-am-hold": {
+      "key": "Am",
+      "kind": "held-notes",
+      "notes": 3,
+      "mean_abs_cents": 12.9,
+      "worst_abs_cents": 16.3,
+      "errors_cents": [
+        15.4,
+        -16.3,
+        -7.0
+      ]
+    },
+    "syn-sing-am-step": {
+      "key": "Am",
+      "kind": "stepwise",
+      "notes": 8,
+      "mean_abs_cents": 6.58,
+      "worst_abs_cents": 15.4,
+      "errors_cents": [
+        5.5,
+        7.9,
+        5.5,
+        4.4,
+        7.9,
+        15.4,
+        4.4,
+        1.6
+      ]
+    }
+  }
+}

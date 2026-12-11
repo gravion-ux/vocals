@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-11",
+  "run": "singing",
+  "submitted": 30,
+  "accepted": 27,
+  "counts": {
+    "train": 22,
+    "val": 3,
+    "test": 2,
+    "rejected": 3
+  },
+  "rejected": [
+    {
+      "id": "probe-scraped-youtube",
+      "reason": "blocked-source-or-license"
+    },
+    {
+      "id": "probe-unknown",
+      "reason": "blocked-source-or-license"
+    },
+    {
+      "id": "probe-adult",
+      "reason": "blocked-source-or-license"
+    }
+  ],
+  "test_split": [
+    "syn-sing-c-melody",
+    "syn-sing-am-arpeggio"
+  ],
+  "job": {
+    "model": "gravion-audio",
+    "task": "singing",
+    "epochs": 3,
+    "train": [
+      "caruso-faust-omerveille",
+      "caruso-handel-ombramaifu",
+      "caruso-melba-osoavefanciulla",
+      "syn-sing-c-scale-up",
+      "syn-sing-c-scale-down",
+      "syn-sing-c-hold",
+      "syn-sing-c-step",
+      "syn-sing-g-scale-down",
+      "syn-sing-g-arpeggio",
+      "syn-sing-g-melody",
+      "syn-sing-g-hold",
+      "syn-sing-g-step",
+      "syn-sing-d-scale-up",
+      "syn-sing-d-scale-down",
+      "syn-sing-d-arpeggio",
+      "syn-sing-d-melody",
+      "syn-sing-d-hold",
+      "syn-sing-am-scale-up",
+      "syn-sing-am-scale-down",
+      "syn-sing-am-melody",
+      "syn-sing-am-hold",
+      "syn-sing-am-step"
+    ],
+    "val": [
+      "syn-sing-c-arpeggio",
+      "syn-sing-g-scale-up",
+      "syn-sing-d-step"
+    ],
+    "eval": "pitch-accuracy+wer",
+    "lawfulOnly": true
+  }
+}

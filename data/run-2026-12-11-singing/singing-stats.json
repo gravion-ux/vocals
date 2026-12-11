@@ -1,0 +1,47 @@
+{
+  "caruso-faust-omerveille": {
+    "description": "Gounod Faust 'O merveille', Caruso & Journet",
+    "license": "public-domain (Wikimedia Commons, verified LicenseShortName)",
+    "duration_s": 219.43,
+    "rms": 0.0781,
+    "f0_median_hz": 250.0,
+    "f0_mean_hz": 253.0,
+    "f0_min_hz": 70.5,
+    "f0_max_hz": 695.7,
+    "f0_frames": 6491,
+    "voiced_frame_fraction": 0.947,
+    "vibrato_rate_hz": 4.54,
+    "vibrato_depth_cents": 8.9,
+    "vibrato_windows": 20
+  },
+  "caruso-handel-ombramaifu": {
+    "description": "Handel 'Ombra mai fu', Caruso",
+    "license": "public-domain (Wikimedia Commons, verified LicenseShortName)",
+    "duration_s": 255.61,
+    "rms": 0.0999,
+    "f0_median_hz": 222.2,
+    "f0_mean_hz": 223.0,
+    "f0_min_hz": 70.5,
+    "f0_max_hz": 695.7,
+    "f0_frames": 7541,
+    "voiced_frame_fraction": 0.944,
+    "vibrato_rate_hz": 6.05,
+    "vibrato_depth_cents": 29.1,
+    "vibrato_windows": 57
+  },
+  "caruso-melba-osoavefanciulla": {
+    "description": "Puccini 'O soave fanciulla', Caruso & Melba",
+    "license": "public-domain (Wikimedia Commons, verified LicenseShortName)",
+    "duration_s": 195.56,
+    "rms": 0.0776,
+    "f0_median_hz": 262.3,
+    "f0_mean_hz": 280.4,
+    "f0_min_hz": 70.5,
+    "f0_max_hz": 695.7,
+    "f0_frames": 5946,
+    "voiced_frame_fraction": 0.973,
+    "vibrato_rate_hz": 6.05,
+    "vibrato_depth_cents": 25.5,
+    "vibrato_windows": 40
+  }
+}

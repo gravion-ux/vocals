@@ -1,0 +1,898 @@
+[
+  {
+    "id": "syn-sing-c-scale-up",
+    "key": "C",
+    "kind": "scale-up",
+    "notes": [
+      {
+        "midi": 60,
+        "seconds": 0.6
+      },
+      {
+        "midi": 62,
+        "seconds": 0.6
+      },
+      {
+        "midi": 64,
+        "seconds": 0.6
+      },
+      {
+        "midi": 65,
+        "seconds": 0.6
+      },
+      {
+        "midi": 67,
+        "seconds": 0.6
+      },
+      {
+        "midi": 69,
+        "seconds": 0.6
+      },
+      {
+        "midi": 71,
+        "seconds": 0.6
+      },
+      {
+        "midi": 72,
+        "seconds": 0.6
+      }
+    ],
+    "duration_s": 4.8,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-c-scale-down",
+    "key": "C",
+    "kind": "scale-down",
+    "notes": [
+      {
+        "midi": 72,
+        "seconds": 0.6
+      },
+      {
+        "midi": 71,
+        "seconds": 0.6
+      },
+      {
+        "midi": 69,
+        "seconds": 0.6
+      },
+      {
+        "midi": 67,
+        "seconds": 0.6
+      },
+      {
+        "midi": 65,
+        "seconds": 0.6
+      },
+      {
+        "midi": 64,
+        "seconds": 0.6
+      },
+      {
+        "midi": 62,
+        "seconds": 0.6
+      },
+      {
+        "midi": 60,
+        "seconds": 0.6
+      }
+    ],
+    "duration_s": 4.8,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-c-arpeggio",
+    "key": "C",
+    "kind": "arpeggio",
+    "notes": [
+      {
+        "midi": 60,
+        "seconds": 0.7
+      },
+      {
+        "midi": 64,
+        "seconds": 0.7
+      },
+      {
+        "midi": 67,
+        "seconds": 0.7
+      },
+      {
+        "midi": 72,
+        "seconds": 0.9
+      },
+      {
+        "midi": 67,
+        "seconds": 0.7
+      },
+      {
+        "midi": 64,
+        "seconds": 0.9
+      }
+    ],
+    "duration_s": 4.6,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-c-melody",
+    "key": "C",
+    "kind": "melody",
+    "notes": [
+      {
+        "midi": 67,
+        "seconds": 0.5
+      },
+      {
+        "midi": 69,
+        "seconds": 0.5
+      },
+      {
+        "midi": 71,
+        "seconds": 0.5
+      },
+      {
+        "midi": 72,
+        "seconds": 0.8
+      },
+      {
+        "midi": 71,
+        "seconds": 0.5
+      },
+      {
+        "midi": 69,
+        "seconds": 0.5
+      },
+      {
+        "midi": 67,
+        "seconds": 0.5
+      },
+      {
+        "midi": 64,
+        "seconds": 1.0
+      }
+    ],
+    "duration_s": 4.8,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-c-hold",
+    "key": "C",
+    "kind": "held-notes",
+    "notes": [
+      {
+        "midi": 65,
+        "seconds": 1.4
+      },
+      {
+        "midi": 67,
+        "seconds": 1.4
+      },
+      {
+        "midi": 69,
+        "seconds": 1.6
+      }
+    ],
+    "duration_s": 4.4,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-c-step",
+    "key": "C",
+    "kind": "stepwise",
+    "notes": [
+      {
+        "midi": 60,
+        "seconds": 0.5
+      },
+      {
+        "midi": 62,
+        "seconds": 0.5
+      },
+      {
+        "midi": 60,
+        "seconds": 0.5
+      },
+      {
+        "midi": 64,
+        "seconds": 0.5
+      },
+      {
+        "midi": 62,
+        "seconds": 0.5
+      },
+      {
+        "midi": 65,
+        "seconds": 0.5
+      },
+      {
+        "midi": 64,
+        "seconds": 0.5
+      },
+      {
+        "midi": 67,
+        "seconds": 0.5
+      }
+    ],
+    "duration_s": 4.0,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-g-scale-up",
+    "key": "G",
+    "kind": "scale-up",
+    "notes": [
+      {
+        "midi": 55,
+        "seconds": 0.6
+      },
+      {
+        "midi": 57,
+        "seconds": 0.6
+      },
+      {
+        "midi": 59,
+        "seconds": 0.6
+      },
+      {
+        "midi": 60,
+        "seconds": 0.6
+      },
+      {
+        "midi": 62,
+        "seconds": 0.6
+      },
+      {
+        "midi": 64,
+        "seconds": 0.6
+      },
+      {
+        "midi": 66,
+        "seconds": 0.6
+      },
+      {
+        "midi": 67,
+        "seconds": 0.6
+      }
+    ],
+    "duration_s": 4.8,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-g-scale-down",
+    "key": "G",
+    "kind": "scale-down",
+    "notes": [
+      {
+        "midi": 67,
+        "seconds": 0.6
+      },
+      {
+        "midi": 66,
+        "seconds": 0.6
+      },
+      {
+        "midi": 64,
+        "seconds": 0.6
+      },
+      {
+        "midi": 62,
+        "seconds": 0.6
+      },
+      {
+        "midi": 60,
+        "seconds": 0.6
+      },
+      {
+        "midi": 59,
+        "seconds": 0.6
+      },
+      {
+        "midi": 57,
+        "seconds": 0.6
+      },
+      {
+        "midi": 55,
+        "seconds": 0.6
+      }
+    ],
+    "duration_s": 4.8,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-g-arpeggio",
+    "key": "G",
+    "kind": "arpeggio",
+    "notes": [
+      {
+        "midi": 55,
+        "seconds": 0.7
+      },
+      {
+        "midi": 59,
+        "seconds": 0.7
+      },
+      {
+        "midi": 62,
+        "seconds": 0.7
+      },
+      {
+        "midi": 67,
+        "seconds": 0.9
+      },
+      {
+        "midi": 62,
+        "seconds": 0.7
+      },
+      {
+        "midi": 59,
+        "seconds": 0.9
+      }
+    ],
+    "duration_s": 4.6,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-g-melody",
+    "key": "G",
+    "kind": "melody",
+    "notes": [
+      {
+        "midi": 62,
+        "seconds": 0.5
+      },
+      {
+        "midi": 64,
+        "seconds": 0.5
+      },
+      {
+        "midi": 66,
+        "seconds": 0.5
+      },
+      {
+        "midi": 67,
+        "seconds": 0.8
+      },
+      {
+        "midi": 66,
+        "seconds": 0.5
+      },
+      {
+        "midi": 64,
+        "seconds": 0.5
+      },
+      {
+        "midi": 62,
+        "seconds": 0.5
+      },
+      {
+        "midi": 59,
+        "seconds": 1.0
+      }
+    ],
+    "duration_s": 4.8,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-g-hold",
+    "key": "G",
+    "kind": "held-notes",
+    "notes": [
+      {
+        "midi": 60,
+        "seconds": 1.4
+      },
+      {
+        "midi": 62,
+        "seconds": 1.4
+      },
+      {
+        "midi": 64,
+        "seconds": 1.6
+      }
+    ],
+    "duration_s": 4.4,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-g-step",
+    "key": "G",
+    "kind": "stepwise",
+    "notes": [
+      {
+        "midi": 55,
+        "seconds": 0.5
+      },
+      {
+        "midi": 57,
+        "seconds": 0.5
+      },
+      {
+        "midi": 55,
+        "seconds": 0.5
+      },
+      {
+        "midi": 59,
+        "seconds": 0.5
+      },
+      {
+        "midi": 57,
+        "seconds": 0.5
+      },
+      {
+        "midi": 60,
+        "seconds": 0.5
+      },
+      {
+        "midi": 59,
+        "seconds": 0.5
+      },
+      {
+        "midi": 62,
+        "seconds": 0.5
+      }
+    ],
+    "duration_s": 4.0,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-d-scale-up",
+    "key": "D",
+    "kind": "scale-up",
+    "notes": [
+      {
+        "midi": 62,
+        "seconds": 0.6
+      },
+      {
+        "midi": 64,
+        "seconds": 0.6
+      },
+      {
+        "midi": 66,
+        "seconds": 0.6
+      },
+      {
+        "midi": 67,
+        "seconds": 0.6
+      },
+      {
+        "midi": 69,
+        "seconds": 0.6
+      },
+      {
+        "midi": 71,
+        "seconds": 0.6
+      },
+      {
+        "midi": 73,
+        "seconds": 0.6
+      },
+      {
+        "midi": 74,
+        "seconds": 0.6
+      }
+    ],
+    "duration_s": 4.8,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-d-scale-down",
+    "key": "D",
+    "kind": "scale-down",
+    "notes": [
+      {
+        "midi": 74,
+        "seconds": 0.6
+      },
+      {
+        "midi": 73,
+        "seconds": 0.6
+      },
+      {
+        "midi": 71,
+        "seconds": 0.6
+      },
+      {
+        "midi": 69,
+        "seconds": 0.6
+      },
+      {
+        "midi": 67,
+        "seconds": 0.6
+      },
+      {
+        "midi": 66,
+        "seconds": 0.6
+      },
+      {
+        "midi": 64,
+        "seconds": 0.6
+      },
+      {
+        "midi": 62,
+        "seconds": 0.6
+      }
+    ],
+    "duration_s": 4.8,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-d-arpeggio",
+    "key": "D",
+    "kind": "arpeggio",
+    "notes": [
+      {
+        "midi": 62,
+        "seconds": 0.7
+      },
+      {
+        "midi": 66,
+        "seconds": 0.7
+      },
+      {
+        "midi": 69,
+        "seconds": 0.7
+      },
+      {
+        "midi": 74,
+        "seconds": 0.9
+      },
+      {
+        "midi": 69,
+        "seconds": 0.7
+      },
+      {
+        "midi": 66,
+        "seconds": 0.9
+      }
+    ],
+    "duration_s": 4.6,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-d-melody",
+    "key": "D",
+    "kind": "melody",
+    "notes": [
+      {
+        "midi": 69,
+        "seconds": 0.5
+      },
+      {
+        "midi": 71,
+        "seconds": 0.5
+      },
+      {
+        "midi": 73,
+        "seconds": 0.5
+      },
+      {
+        "midi": 74,
+        "seconds": 0.8
+      },
+      {
+        "midi": 73,
+        "seconds": 0.5
+      },
+      {
+        "midi": 71,
+        "seconds": 0.5
+      },
+      {
+        "midi": 69,
+        "seconds": 0.5
+      },
+      {
+        "midi": 66,
+        "seconds": 1.0
+      }
+    ],
+    "duration_s": 4.8,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-d-hold",
+    "key": "D",
+    "kind": "held-notes",
+    "notes": [
+      {
+        "midi": 67,
+        "seconds": 1.4
+      },
+      {
+        "midi": 69,
+        "seconds": 1.4
+      },
+      {
+        "midi": 71,
+        "seconds": 1.6
+      }
+    ],
+    "duration_s": 4.4,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-d-step",
+    "key": "D",
+    "kind": "stepwise",
+    "notes": [
+      {
+        "midi": 62,
+        "seconds": 0.5
+      },
+      {
+        "midi": 64,
+        "seconds": 0.5
+      },
+      {
+        "midi": 62,
+        "seconds": 0.5
+      },
+      {
+        "midi": 66,
+        "seconds": 0.5
+      },
+      {
+        "midi": 64,
+        "seconds": 0.5
+      },
+      {
+        "midi": 67,
+        "seconds": 0.5
+      },
+      {
+        "midi": 66,
+        "seconds": 0.5
+      },
+      {
+        "midi": 69,
+        "seconds": 0.5
+      }
+    ],
+    "duration_s": 4.0,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-am-scale-up",
+    "key": "Am",
+    "kind": "scale-up",
+    "notes": [
+      {
+        "midi": 57,
+        "seconds": 0.6
+      },
+      {
+        "midi": 59,
+        "seconds": 0.6
+      },
+      {
+        "midi": 60,
+        "seconds": 0.6
+      },
+      {
+        "midi": 62,
+        "seconds": 0.6
+      },
+      {
+        "midi": 64,
+        "seconds": 0.6
+      },
+      {
+        "midi": 65,
+        "seconds": 0.6
+      },
+      {
+        "midi": 67,
+        "seconds": 0.6
+      },
+      {
+        "midi": 69,
+        "seconds": 0.6
+      }
+    ],
+    "duration_s": 4.8,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-am-scale-down",
+    "key": "Am",
+    "kind": "scale-down",
+    "notes": [
+      {
+        "midi": 69,
+        "seconds": 0.6
+      },
+      {
+        "midi": 67,
+        "seconds": 0.6
+      },
+      {
+        "midi": 65,
+        "seconds": 0.6
+      },
+      {
+        "midi": 64,
+        "seconds": 0.6
+      },
+      {
+        "midi": 62,
+        "seconds": 0.6
+      },
+      {
+        "midi": 60,
+        "seconds": 0.6
+      },
+      {
+        "midi": 59,
+        "seconds": 0.6
+      },
+      {
+        "midi": 57,
+        "seconds": 0.6
+      }
+    ],
+    "duration_s": 4.8,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-am-arpeggio",
+    "key": "Am",
+    "kind": "arpeggio",
+    "notes": [
+      {
+        "midi": 57,
+        "seconds": 0.7
+      },
+      {
+        "midi": 60,
+        "seconds": 0.7
+      },
+      {
+        "midi": 64,
+        "seconds": 0.7
+      },
+      {
+        "midi": 69,
+        "seconds": 0.9
+      },
+      {
+        "midi": 64,
+        "seconds": 0.7
+      },
+      {
+        "midi": 60,
+        "seconds": 0.9
+      }
+    ],
+    "duration_s": 4.6,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-am-melody",
+    "key": "Am",
+    "kind": "melody",
+    "notes": [
+      {
+        "midi": 64,
+        "seconds": 0.5
+      },
+      {
+        "midi": 65,
+        "seconds": 0.5
+      },
+      {
+        "midi": 67,
+        "seconds": 0.5
+      },
+      {
+        "midi": 69,
+        "seconds": 0.8
+      },
+      {
+        "midi": 67,
+        "seconds": 0.5
+      },
+      {
+        "midi": 65,
+        "seconds": 0.5
+      },
+      {
+        "midi": 64,
+        "seconds": 0.5
+      },
+      {
+        "midi": 60,
+        "seconds": 1.0
+      }
+    ],
+    "duration_s": 4.8,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-am-hold",
+    "key": "Am",
+    "kind": "held-notes",
+    "notes": [
+      {
+        "midi": 62,
+        "seconds": 1.4
+      },
+      {
+        "midi": 64,
+        "seconds": 1.4
+      },
+      {
+        "midi": 65,
+        "seconds": 1.6
+      }
+    ],
+    "duration_s": 4.4,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  },
+  {
+    "id": "syn-sing-am-step",
+    "key": "Am",
+    "kind": "stepwise",
+    "notes": [
+      {
+        "midi": 57,
+        "seconds": 0.5
+      },
+      {
+        "midi": 59,
+        "seconds": 0.5
+      },
+      {
+        "midi": 57,
+        "seconds": 0.5
+      },
+      {
+        "midi": 60,
+        "seconds": 0.5
+      },
+      {
+        "midi": 59,
+        "seconds": 0.5
+      },
+      {
+        "midi": 62,
+        "seconds": 0.5
+      },
+      {
+        "midi": 60,
+        "seconds": 0.5
+      },
+      {
+        "midi": 64,
+        "seconds": 0.5
+      }
+    ],
+    "duration_s": 4.0,
+    "vibrato_rate_hz": 5.5,
+    "vibrato_depth_cents": 30
+  }
+]
