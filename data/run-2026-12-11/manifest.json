@@ -1,0 +1,306 @@
+{
+  "accepted": [
+    {
+      "id": "librivox-sonnet_gilder_alp_64kb.mp3",
+      "hash": "c4d5d6a48e6a6b5f81e9d614aff05aa579d8b500288ac69d60c13bb1adc0431c",
+      "license": "public-domain",
+      "source": "librivox",
+      "kind": "speech",
+      "bytes": 569856,
+      "split": "train"
+    },
+    {
+      "id": "librivox-sonnet_gilder_bk_64kb.mp3",
+      "hash": "16b457c2837415d687e0bb1ecb42c57b860692eeaa8e293654cce743d3cde6be",
+      "license": "public-domain",
+      "source": "librivox",
+      "kind": "speech",
+      "bytes": 567808,
+      "split": "train"
+    },
+    {
+      "id": "librivox-sonnet_gilder_ccs_64kb.mp3",
+      "hash": "3ae1d049352605292ffa80576239eac4a6a6a5c33aab6b6b8d9005a0ff4ad3aa",
+      "license": "public-domain",
+      "source": "librivox",
+      "kind": "speech",
+      "bytes": 689152,
+      "split": "train"
+    },
+    {
+      "id": "gutenberg-sonnet18-line1",
+      "hash": "69245e0cf1b593885a6589f2a4eec8bedeb69993967df3b7d42b83f908677da8",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "Shall I compare thee to a summer’s day?",
+      "split": "train"
+    },
+    {
+      "id": "gutenberg-sonnet18-line2",
+      "hash": "7cc787b77107696ed041aad8fad463d28d00bf7397280667382b645875e70e28",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "Thou art more lovely and more temperate:",
+      "split": "train"
+    },
+    {
+      "id": "gutenberg-sonnet18-line3",
+      "hash": "f7af71d1dfbab9931d2fa5703db99e31edd5c8e5812d943ad65a37e6ed4e732a",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "Rough winds do shake the darling buds of May,",
+      "split": "train"
+    },
+    {
+      "id": "gutenberg-sonnet18-line4",
+      "hash": "991fc44d9582ca6017d884525004673b08c77be0f94cfe443b7b1276b64db2ef",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "And summer’s lease hath all too short a date:",
+      "split": "test"
+    },
+    {
+      "id": "gutenberg-sonnet18-line5",
+      "hash": "6534deaf01603fbf6d58b09b939a2f0c8e35b498ac1df606958198d55a6c7f1d",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "Sometime too hot the eye of heaven shines,",
+      "split": "val"
+    },
+    {
+      "id": "gutenberg-sonnet18-line6",
+      "hash": "ab6c54eb6757caf9de9f1313f9168d7d620fb271e8318488a90478bd495f21a7",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "And often is his gold complexion dimm’d,",
+      "split": "val"
+    },
+    {
+      "id": "gutenberg-sonnet18-line7",
+      "hash": "fdd1cc0ef57c4bf4884c18312a7ebecff0fc9e6a41ff6e15baf8c22c95acfe02",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "And every fair from fair sometime declines,",
+      "split": "train"
+    },
+    {
+      "id": "gutenberg-sonnet18-line8",
+      "hash": "ce290ea951b110605159132718e10912f6db12f99246c6e67db65f2a7e064f4d",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "By chance, or nature’s changing course untrimm’d:",
+      "split": "test"
+    },
+    {
+      "id": "gutenberg-sonnet18-line9",
+      "hash": "09954dae20b6747736313a6b87b40c0795b58537e157ff65379d3845db804ffa",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "But thy eternal summer shall not fade,",
+      "split": "train"
+    },
+    {
+      "id": "gutenberg-sonnet18-line10",
+      "hash": "80f1246d7188a6fe2894d41e5c973ea7c47d75ca76d0c414f8a93c85591f54b0",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "Nor lose possession of that fair thou ow’st,",
+      "split": "train"
+    },
+    {
+      "id": "gutenberg-sonnet18-line11",
+      "hash": "3e24fa70766a1cf95875e39c799560572a161d3757a727d3ad577f8e07884818",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "Nor shall death brag thou wander’st in his shade,",
+      "split": "train"
+    },
+    {
+      "id": "gutenberg-sonnet18-line12",
+      "hash": "b0cc88814d95fa5e97888e7cdef0c74aeaade671698c5336096442937c0634e6",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "When in eternal lines to time thou grow’st,",
+      "split": "train"
+    },
+    {
+      "id": "gutenberg-sonnet18-line13",
+      "hash": "436e34a3b1a6972f02e80e41e82ac69519d01f764b9d69b9888f0d3b50951f02",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "So long as men can breathe, or eyes can see,",
+      "split": "train"
+    },
+    {
+      "id": "gutenberg-sonnet18-line14",
+      "hash": "fd9a80537046a9ec1f6ca6e13f725f3d2c315916b6f75525c3216efec7fd48c2",
+      "license": "public-domain",
+      "source": "project-gutenberg",
+      "kind": "text",
+      "text": "So long lives this, and this gives life to thee.",
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-0",
+      "hash": "ad9b3c7689748a73b284a480fd4f84f6fb1a1ae600bd642e884a9fc743f1cd33",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 60,
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-1",
+      "hash": "072b767eca16f7294e78788b67a6553ccb882fa67d53e760673858342db8a814",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 62,
+      "split": "val"
+    },
+    {
+      "id": "synthetic-note-2",
+      "hash": "0d4a6fe3f9dcfe8cbd08f25a5f0e23d77dd9c2927301c926e5fdfbf15d10a52a",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 64,
+      "split": "val"
+    },
+    {
+      "id": "synthetic-note-3",
+      "hash": "10023c33a12726d570fd1c421b8691a0c95ef3483e1e5563de0079fa93aef6d8",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 65,
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-4",
+      "hash": "916455415e698ba51cc3011dff3d093effd163db7bc54aea9c06f204a80e3c4c",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 67,
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-5",
+      "hash": "be1b2a3b50a85f6b755103f8a63780e857cab2e3643c104a149f3b5d0312fbaf",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 69,
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-6",
+      "hash": "982ad91c1f0d0db57f2a20168f3e0669c1d3488d032872381b9a9a91ebcba6cf",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 71,
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-7",
+      "hash": "31c2c5f41d1325ce1c92fca1626b79b761cad79e47b2a6ddf59f94097f9035c6",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 72,
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-8",
+      "hash": "131047b8509a3bdbff043feb3f0b5b9878e66e563f11d1da74d7b8953fa1186c",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 71,
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-9",
+      "hash": "c78e5d41adb5da01b79be9a2f64e5d68ba6b9bf59de1b8835998ac1f1b6935ab",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 69,
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-10",
+      "hash": "1c5ad1a3c11dd7224da761af3c4f290dfd88a736fd4f82fd5c36ea96bed73391",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 67,
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-11",
+      "hash": "0c75f2add8c8358f69a1a8533c88e1c70c58eb584310216cfbb0df0aa2be90bb",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 65,
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-12",
+      "hash": "15ad0bed6fe36fd99757a7bf0051edd9b2a88bea340a34a8ebf4d000bc0f4d88",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 64,
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-13",
+      "hash": "dc1dd1f65c6a7a0bc0aac21f740e0a13926e20278ebb39c364577941e8c2c43a",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 62,
+      "split": "train"
+    },
+    {
+      "id": "synthetic-note-14",
+      "hash": "d4c10470b16ba5807304733dd7bc4dda9840fec889cc796d3dcdcc6d71ea25c2",
+      "license": "own",
+      "source": "synthetic-self",
+      "kind": "synthetic",
+      "midi": 60,
+      "split": "train"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "probe-scraped-youtube",
+      "reason": "blocked-source-or-license"
+    },
+    {
+      "id": "probe-unknown",
+      "reason": "blocked-source-or-license"
+    },
+    {
+      "id": "probe-adult",
+      "reason": "blocked-source-or-license"
+    }
+  ]
+}

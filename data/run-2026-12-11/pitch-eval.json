@@ -1,0 +1,97 @@
+{
+  "notes": [
+    {
+      "midi": 60,
+      "expected_hz": 261.63,
+      "measured_hz": 260.0,
+      "cents_error": -10.79
+    },
+    {
+      "midi": 62,
+      "expected_hz": 293.66,
+      "measured_hz": 293.33,
+      "cents_error": -1.96
+    },
+    {
+      "midi": 64,
+      "expected_hz": 329.63,
+      "measured_hz": 330.0,
+      "cents_error": 1.96
+    },
+    {
+      "midi": 65,
+      "expected_hz": 349.23,
+      "measured_hz": 350.0,
+      "cents_error": 3.82
+    },
+    {
+      "midi": 67,
+      "expected_hz": 392.0,
+      "measured_hz": 393.33,
+      "cents_error": 5.9
+    },
+    {
+      "midi": 69,
+      "expected_hz": 440.0,
+      "measured_hz": 440.0,
+      "cents_error": 0.0
+    },
+    {
+      "midi": 71,
+      "expected_hz": 493.88,
+      "measured_hz": 493.33,
+      "cents_error": -1.93
+    },
+    {
+      "midi": 72,
+      "expected_hz": 523.25,
+      "measured_hz": 523.33,
+      "cents_error": 0.27
+    },
+    {
+      "midi": 71,
+      "expected_hz": 493.88,
+      "measured_hz": 493.33,
+      "cents_error": -1.93
+    },
+    {
+      "midi": 69,
+      "expected_hz": 440.0,
+      "measured_hz": 440.0,
+      "cents_error": 0.0
+    },
+    {
+      "midi": 67,
+      "expected_hz": 392.0,
+      "measured_hz": 393.33,
+      "cents_error": 5.9
+    },
+    {
+      "midi": 65,
+      "expected_hz": 349.23,
+      "measured_hz": 350.0,
+      "cents_error": 3.82
+    },
+    {
+      "midi": 64,
+      "expected_hz": 329.63,
+      "measured_hz": 330.0,
+      "cents_error": 1.96
+    },
+    {
+      "midi": 62,
+      "expected_hz": 293.66,
+      "measured_hz": 293.33,
+      "cents_error": -1.96
+    },
+    {
+      "midi": 60,
+      "expected_hz": 261.63,
+      "measured_hz": 260.0,
+      "cents_error": -10.79
+    }
+  ],
+  "mean_abs_cents": 3.53,
+  "max_abs_cents": 10.79,
+  "within_10_cents": "13/15"
+}

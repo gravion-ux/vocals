@@ -1,0 +1,35 @@
+{
+  "sonnet_gilder_alp_64kb": {
+    "duration_s": 71.05,
+    "rms": 0.0502,
+    "f0_mean_hz": 129.9,
+    "f0_median_hz": 121.2,
+    "f0_min_hz": 70.8,
+    "f0_max_hz": 400.0,
+    "f0_frames": 1327,
+    "energy_onsets": 12651,
+    "onsets_per_min": 10683.0
+  },
+  "sonnet_gilder_bk_64kb": {
+    "duration_s": 70.77,
+    "rms": 0.0421,
+    "f0_mean_hz": 162.0,
+    "f0_median_hz": 158.4,
+    "f0_min_hz": 70.5,
+    "f0_max_hz": 400.0,
+    "f0_frames": 1246,
+    "energy_onsets": 21269,
+    "onsets_per_min": 18033.0
+  },
+  "sonnet_gilder_ccs_64kb": {
+    "duration_s": 85.94,
+    "rms": 0.0434,
+    "f0_mean_hz": 177.4,
+    "f0_median_hz": 163.3,
+    "f0_min_hz": 70.5,
+    "f0_max_hz": 400.0,
+    "f0_frames": 1595,
+    "energy_onsets": 16333,
+    "onsets_per_min": 11402.5
+  }
+}

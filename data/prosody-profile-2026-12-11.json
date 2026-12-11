@@ -1,0 +1,29 @@
+{
+  "profile": "prosody-profile-2026-12-11",
+  "source": "LibriVox public-domain recordings (CC public domain mark 1.0) \u2014 R. W. Gilder 'Sonnet', 3 readers, 227.8s total",
+  "readers": {
+    "sonnet_gilder_alp_64kb": {
+      "f0_median_hz": 121.2,
+      "f0_mean_hz": 129.9,
+      "f0_min_hz": 70.8,
+      "duration_s": 71.05,
+      "rms": 0.0502
+    },
+    "sonnet_gilder_bk_64kb": {
+      "f0_median_hz": 158.4,
+      "f0_mean_hz": 162.0,
+      "f0_min_hz": 70.5,
+      "duration_s": 70.77,
+      "rms": 0.0421
+    },
+    "sonnet_gilder_ccs_64kb": {
+      "f0_median_hz": 163.3,
+      "f0_mean_hz": 177.4,
+      "f0_min_hz": 70.5,
+      "duration_s": 85.94,
+      "rms": 0.0434
+    }
+  },
+  "pooled_f0_median_hz": 158.4,
+  "note": "Measured with autocorrelation F0 tracking (70-400 Hz) on 16kHz mono. Energy-onset speech-rate estimate was discarded as unreliable (frame noise). Use as calibration reference for humanvoice prosody, not as a claim of a trained voice model."
+}

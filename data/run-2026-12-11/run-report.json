@@ -1,0 +1,55 @@
+{
+  "run": "2026-12-11",
+  "pipeline": "vocals v1.10.0 training.js",
+  "items_submitted": 35,
+  "manifest_counts": {
+    "train": 26,
+    "val": 4,
+    "test": 2,
+    "rejected": 3
+  },
+  "rejected": [
+    {
+      "id": "probe-scraped-youtube",
+      "reason": "blocked-source-or-license"
+    },
+    {
+      "id": "probe-unknown",
+      "reason": "blocked-source-or-license"
+    },
+    {
+      "id": "probe-adult",
+      "reason": "blocked-source-or-license"
+    }
+  ],
+  "accepted_by_source": {
+    "librivox": 3,
+    "project-gutenberg": 14,
+    "synthetic-self": 15
+  },
+  "jobs": {
+    "speaking": {
+      "epochs": 3,
+      "train_n": 26,
+      "val_n": 4
+    },
+    "singing": {
+      "epochs": 3,
+      "train_n": 26,
+      "val_n": 4
+    },
+    "writing": {
+      "epochs": 3,
+      "train_n": 26,
+      "val_n": 4
+    }
+  },
+  "wer_hook_check": {
+    "identical": 0,
+    "oneWordDropped": 0.125
+  },
+  "test_split_ids": [
+    "gutenberg-sonnet18-line4",
+    "gutenberg-sonnet18-line8"
+  ]
+}
