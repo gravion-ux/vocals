@@ -21,6 +21,26 @@ A modern premium web studio for voice + song creation — record or clone a voic
 - **Lawful training pipeline (v1.10.0)** — `training.js` + `TRAINING.md`: Gravion AI training jobs built only from own/consented, licensed, public-domain/CC or synthetic data (Common Voice CC0, LibriSpeech CC BY, LibriVox/Gutenberg public domain, per-track CC music, licensed HQ image sets). License gate rejects unknown-license, scraped-copyrighted and adult data; manifest dedupes and splits 80/10/10 deterministically; eval hooks WER / pitch-accuracy / perplexity / FID.
 - **Pet companion** — Forge the orb pet reacts while you record, generate and export. Rename him anytime.
 
+## Singing-clone pipeline (free, CPU-first)
+
+Want the song sung in *your* voice? The documented route is
+**guide vocal → voice conversion → mix** — see
+[`docs/PIPELINE.md`](docs/PIPELINE.md) for the full guide:
+
+1. **Guide vocal** — OpenUtau + DiffSinger (CPU, note-exact), your own sung
+   take, or a song-generator stem. The guide carries the singing.
+2. **Voice conversion** — an Applio/RVC model trained on your own recordings
+   (~8 minutes of clean speech is enough for recognisable timbre; 15–30
+   minutes of real singing is the big upgrade). Training is the only GPU
+   step — [`notebooks/rvc-train-colab.ipynb`](notebooks/rvc-train-colab.ipynb)
+   does it on a free Colab/Kaggle GPU; inference afterwards runs on CPU.
+3. **Mix** — bring the converted vocal back into the Vocals studio and master
+   to WAV.
+
+Honest limit: conversion transfers timbre, not singing technique — no free
+tool learns range, vibrato or diction at pitch from speech samples. Model
+weights and personal audio are never committed to this repo.
+
 ## How it compares
 
 | | Vocals (local) | Vocals (BYO endpoint) | Typical desktop TTS tools |

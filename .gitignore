@@ -9,3 +9,10 @@ diffsinger/chiaki-test/
 diffsinger/*.log
 *.log
 .DS_Store
+# Voice models and personal audio never go in git (see docs/PIPELINE.md)
+*.pth
+*.index
+*.ckpt
+models/
+dataset/
+voice-samples/
