@@ -61,3 +61,14 @@ canvas{width:100%;height:90px;background:#0F172A;border-radius:12px;border:1px s
 .synth-key{flex:1 1 44px;height:96px;border-radius:0 0 10px 10px;border:1px solid var(--border);background:#F8FAFC;color:#0F172A;font-weight:700;cursor:pointer;touch-action:none;user-select:none}
 .synth-key.black{background:#0B1120;color:var(--muted);height:72px}
 .synth-key.on{background:var(--teal);color:#04211D}
+
+/* DAW timeline */
+.daw-timeline{position:relative;overflow-x:auto;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px}
+.daw-row{display:flex;gap:8px;align-items:stretch;margin:6px 0}
+.daw-head{flex:0 0 190px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.8rem}
+.daw-head button{border-radius:8px;padding:2px 8px;cursor:pointer}
+.daw-head button.on{background:#e5484d;color:#fff}
+.daw-head input[type=range]{width:64px}
+.daw-lane{position:relative;min-height:44px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 40px);border-radius:8px}
+.daw-clip{position:absolute;top:6px;height:32px;border-radius:8px;background:linear-gradient(135deg,#7c5cff,#00b8a9);color:#fff;font-size:.75rem;padding:6px 8px;overflow:hidden;white-space:nowrap;cursor:grab;user-select:none}
+.daw-playhead{position:absolute;top:0;bottom:0;width:2px;background:#ffb020;left:0;pointer-events:none}

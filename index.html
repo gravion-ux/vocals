@@ -218,6 +218,35 @@
     <p id="synthStatus" class="status">Presets save in this browser (localStorage) and export/import as JSON. Click a key or press A–L to play.</p>
   </section>
 
+  <section class="panel glass" id="daw">
+    <h2>🎚️ DAW — Multi-Track Timeline · Takes · FX Rack · Stems</h2>
+    <p class="status">Vocals, beat aur harmony tracks par audio clips arrange karo: clip drag karke move, double-click delete. Mic se take record karo ya audio upload karo — sab browser me, koi upload nahi. Sirf apni ya permission wali awaaz use karo.</p>
+    <div class="row">
+      <button id="dawPlay" class="btn">▶ Play</button>
+      <button id="dawStop" class="btn ghost">■ Stop</button>
+      <label class="consent"><input id="dawLoop" type="checkbox"> Loop</label>
+      <button id="dawRecord" class="btn ghost">● Record take</button>
+      <label class="btn ghost file">Upload audio clip <input id="dawUpload" type="file" accept="audio/*" hidden></label>
+      <button id="dawAddTrack" class="btn ghost">+ Track</button>
+      <button id="dawExportMix" class="btn accent">⬇ Export mix WAV</button>
+      <button id="dawExportStems" class="btn ghost">⬇ Export stems</button>
+    </div>
+    <div id="dawTimeline" class="daw-timeline"></div>
+    <h3 id="dawFxTitle">FX rack</h3>
+    <div class="row">
+      <label>Preset <select id="dawPreset"><option value="">—</option><option value="clean">Clean</option><option value="vocal">Vocal</option><option value="hall">Hall</option><option value="slap">Slap delay</option><option value="beat">Beat</option><option value="harmony">Harmony</option></select></label>
+      <label>Reverb <input id="dawFx-reverb" type="range" min="0" max="0.8" step="0.01"></label>
+      <label>Delay <input id="dawFx-delay" type="range" min="0" max="0.8" step="0.01"></label>
+      <label>EQ Low <input id="dawFx-eqLow" type="range" min="-1" max="1" step="0.01"></label>
+      <label>EQ Mid <input id="dawFx-eqMid" type="range" min="-1" max="1" step="0.01"></label>
+      <label>EQ High <input id="dawFx-eqHigh" type="range" min="-1" max="1" step="0.01"></label>
+      <label>Compressor <input id="dawFx-comp" type="range" min="0" max="1" step="0.01"></label>
+    </div>
+    <h3>Takes</h3>
+    <div id="dawTakes"></div>
+    <p id="dawStatus" class="status">Track naam par click karke FX rack us track ka ho jata hai. M = mute, S = solo.</p>
+  </section>
+
   <section class="panel glass credits">
     <h2>Credits</h2>
     <p>Created by <strong>Priyanshu Kumar Thakur (Gravion)</strong>. Pet companion “Forge” keeps you company while you create. Built with WebAudio, MediaRecorder and the Web Speech API — no accounts, no uploads in local mode.</p>
@@ -226,5 +255,6 @@
 <script type="module" src="app.js"></script>
 <script type="module" src="studio.js"></script>
 <script type="module" src="synth.js"></script>
+<script type="module" src="daw.js"></script>
 </body>
 </html>
