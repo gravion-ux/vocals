@@ -80,6 +80,32 @@ Open `index.html` in a modern browser, or serve the folder:
 npx serve .
 ```
 
+## Reference mastering (optional, external tool)
+
+The browser Mix & Master chain (Streaming −14 dB preset) is the default.
+For a final polish you can also match a finished WAV to a reference track
+whose loudness, tone and stereo width you like, using
+[Matchering](https://github.com/sergree/matchering) — an independent
+open-source project by Sergey Grishakov, licensed under GPL-3.0. It is not
+part of Vocals and none of its code is included here; `tools/reference-master.py`
+only calls it as a separately installed external tool, and Vocals works
+exactly as before without it.
+
+```bash
+python3 -m venv .venv-master
+.venv-master/bin/pip install matchering
+.venv-master/bin/python tools/reference-master.py \
+  --target my-mix.wav --reference reference-track.wav \
+  --output my-mix-mastered.wav
+```
+
+The script prints RMS/peak and integrated LUFS (via ffmpeg, if present)
+for target, reference and output. Only master audio you own or have the
+rights to; the reference is analysed for loudness/tone/width only, nothing
+of it is copied into the output. Streaming services normalise to about
+−14 LUFS, so compare against the browser Streaming export and keep
+whichever sits better.
+
 ## Tests
 
 ```bash
